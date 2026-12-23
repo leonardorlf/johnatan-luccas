@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="../icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icone.png"><meta name="apple-mobile-web-app-title" content="Meu site">
+<link rel="manifest" href="painel.webmanifest">
+<title>Painel | Johnatan Luccas</title>
+<style>
+@font-face{font-family:Outfit;src:url(../assets/outfit.woff2) format('woff2');font-weight:100 900}
+:root{--black:#080605;--brown:#2E170B;--earth:#6A4024;--sand:#D9C6B3;--red:#A3200D}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.0625rem/1.5 Outfit,system-ui,sans-serif;color:var(--black);background:#fff;padding-bottom:120px}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--earth);outline-offset:2px}
+header{background:var(--black);color:#fff}
+.w{max-width:860px;margin:auto;padding-inline:20px}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
+header strong{font-size:1.25rem;font-weight:250}header strong b{font-weight:800}
+header a,header button{color:#fff;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:10px 0;margin-left:18px;cursor:pointer}
+nav{position:sticky;top:0;background:#fff;border-bottom:2px solid;z-index:5}
+nav .w{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav button{background:none;border:0;border-bottom:5px solid transparent;padding:16px 0 11px;cursor:pointer;white-space:nowrap}
+nav [aria-selected=true]{font-weight:750;border-color:var(--black)}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1;letter-spacing:-.03em;font-weight:800;margin:40px 0 8px}
+.hint{color:var(--earth);max-width:56ch;margin-bottom:24px}
+form.add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#F5EFE9;padding:22px;border-radius:8px;margin-bottom:32px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:550}
+input,select,textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid var(--earth);border-radius:6px;background:#fff;font-weight:400}
+textarea{min-height:170px}
+.b{min-height:50px;padding:0 24px;border:0;border-radius:6px;background:var(--black);color:#fff;font-weight:600;cursor:pointer}
+.b:hover{background:var(--earth)}.b:disabled{opacity:.45;cursor:default}
+ul{list-style:none;padding:0;border-top:2px solid}
+li{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1.5px solid var(--sand);flex-wrap:wrap}
+li img{width:72px;aspect-ratio:1;object-fit:cover;border-radius:4px;background:var(--sand)}li img.v{width:112px;aspect-ratio:16/9}
+li div{flex:1 1 180px;min-width:0}li b{display:block;font-weight:650;font-size:1.125rem}
+li button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px;cursor:pointer}
+li .x{color:var(--red)}
+.passos{list-style:none;border-top:2px solid;padding:0;counter-reset:p}.passos li{display:block;padding:22px 0}
+.passos h2{font-size:1.5rem;line-height:1.15;letter-spacing:-.015em;font-weight:700;margin-bottom:6px}.passos p{max-width:58ch;margin-bottom:12px}
+.passos .b{color:#fff;text-decoration:none;padding:0 22px}.passos li .b:hover{background:var(--earth)}
+details{margin:14px 0}summary{cursor:pointer;font-weight:600;padding:8px 0}details ol{padding-left:22px}details li{display:list-item;border:0;padding:5px 0}
+.bar .volta{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}
+.dns{width:100%;border-collapse:collapse;margin:14px 0}.dns th{white-space:nowrap}.dns th,.dns td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid currentColor}#dtxt{overflow-wrap:anywhere}#dtxt{user-select:all;font-weight:600}#dres{margin-top:14px;font-weight:600}a.b{display:inline-flex;align-items:center;text-decoration:none}
+.empty{padding:24px 0;color:var(--earth)}
+.bar{position:fixed;inset:auto 0 0;background:var(--brown);color:#fff;z-index:9}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px}
+.bar .b{background:#fff;color:var(--black)}
+.login{min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;background:var(--black);color:#fff;padding:24px max(24px,calc(50% - 300px))}
+.login h1{font-weight:200;margin:0}.login h1 b{font-weight:850}.login .b{background:#fff;color:var(--black)}
+.err{color:var(--red);min-height:1.5em}.login .err{color:#FFC2B5}
+@media(max-width:560px){form.add{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section class="login" id="login" hidden><h1>JOHNATAN <b>LUCCAS</b></h1><p id="lmsg">Entre com a sua conta do Google para editar o site.</p><button class="b" id="google" hidden>Entrar com o Google</button><p class="err" id="lerr" role="alert"></p></section>
+<div id="app" hidden>
+<header><div class="w"><strong>JOHNATAN <b>LUCCAS</b></strong><span><a href="../" target="_blank">Ver o site</a><button id="sair" hidden>Sair</button></span></div></header>
+<nav><div class="w" role="tablist" id="tabs"></div></nav>
+<main class="w">
+<section data-t="Início"><h1>O que você quer fazer?</h1><p class="hint">Mude o que quiser, sem medo. Nada aparece no site até você tocar em Publicar no site, no rodapé desta tela.</p>
+<ul class="passos">
+<li><h2>Marcar um show</h2><p>Coloque a data e a cidade. Enquanto não houver show, o site mostra Novas datas em breve. Os que passaram saem sozinhos.</p><button class="b" data-ir="1">Marcar um show</button></li>
+<li><h2>Lançar uma música</h2><p>No Spotify, abra a música, toque em Compartilhar e em Copiar link. Cole aqui. O nome e a capa vêm sozinhos.</p><button class="b" data-ir="2">Colocar uma música</button></li>
+<li><h2>Trocar o clipe da abertura</h2><p>É o vídeo que toca quando alguém entra no site. Cole o link do YouTube e toque em Usar na abertura.</p><button class="b" data-ir="3">Ver os clipes</button></li>
+<li><h2>Mudar o WhatsApp ou a sua história</h2><p>O telefone aparece no fim do site, no contato para shows.</p><button class="b" data-ir="4">Mudar contato</button></li>
+</ul>
+<h1 style="font-size:2rem">Dúvidas</h1>
+<details><summary>Como deixo este painel no meu celular?</summary><ol><li>Abra este painel no celular.</li><li>No iPhone, toque em Compartilhar e em Adicionar à Tela de Início. No Android, toque nos três pontinhos e em Adicionar à tela inicial.</li><li>Pronto: o painel vira um ícone, como um aplicativo.</li></ol></details>
+<details><summary>Como coloco um endereço meu, tipo johnatanluccas.com.br?</summary><p>Está tudo na aba Domínio, com cada passo e um botão que confere se deu certo.</p></details>
+<details><summary>Publiquei e não mudou. O que faço?</summary><ol><li>Feche a página do site e abra de novo.</li><li>Confira se o rodapé desta tela diz Publicado.</li><li>Se não disser, toque em Publicar no site outra vez.</li></ol></details>
+<details><summary>Isso tem custo?</summary><p>O site usa o plano gratuito do Firebase, que tem um limite de visitas por dia. Só o endereço próprio é pago, uma vez por ano.</p></details>
+</section>
+<section data-t="Agenda" hidden><h1>Agenda</h1><p class="hint">Shows com data passada saem do site sozinhos.</p>
+<form class="add" id="fs"><label>Data<input type="date" name="date" required></label><label>Cidade e estado<input name="city" required placeholder="Curitiba, PR"></label><label>Local<input name="venue" placeholder="Nome da casa ou do evento"></label><label>Situação<select name="status"><option value="open">Confirmado</option><option value="sold-out">Esgotado</option><option value="draft">Rascunho, não aparece</option></select></label><label class="full">Link de ingressos (opcional)<input name="url" type="url" placeholder="https://"></label><button class="b full" id="fsb">Adicionar show</button></form><ul id="ls"></ul></section>
+<section data-t="Músicas" hidden><h1>Músicas</h1><p class="hint">A primeira da lista aparece como lançamento mais recente.</p>
+<form class="add" id="fm"><label class="full">Link da música no Spotify<input name="link" type="url" required placeholder="https://open.spotify.com/track/..."></label><label class="full">Link da música completa no YouTube (opcional; sem ele toca a prévia do Spotify)<input name="yt" type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Nome (vazio: busca sozinho)<input name="nome"></label><label>Ano<input name="ano" inputmode="numeric" pattern="[0-9]{4}"></label><button class="b full">Adicionar música</button><p class="err full" id="em" role="alert"></p></form><ul id="lm"></ul></section>
+<section data-t="Clipes" hidden><h1>Clipes</h1><p class="hint">O clipe marcado como abertura é o que toca quando alguém entra no site.</p>
+<form class="add" id="fc"><label class="full">Link do YouTube<input name="link" type="url" required placeholder="https://www.youtube.com/watch?v=..."></label><label class="full">Nome do clipe<input name="nome" required></label><button class="b full">Adicionar clipe</button><p class="err full" id="ec" role="alert"></p></form><ul id="lc"></ul></section>
+<section data-t="Contato e história" hidden><h1>Contato e história</h1><p class="hint">O telefone de shows e o texto da biografia.</p>
+<form class="add" id="fi"><label class="full">WhatsApp para shows, com DDD<input name="whatsapp" inputmode="tel" placeholder="(41) 99999-9999"></label><label class="full">História<textarea name="historia" placeholder="Vazio: usa o texto atual do site"></textarea></label></form></section>
+<section data-t="Domínio" hidden><h1>Seu endereço próprio</h1><p class="hint">O site já funciona no endereço gratuito. O domínio troca por um nome seu e é a única coisa paga.</p>
+<ul class="passos">
+<li><h2>1. Compre o domínio</h2><p>Procure o nome que você quer, por exemplo johnatanluccas.com.br. Compre só o domínio, sem hospedagem. Antes de pagar, veja também o preço da renovação.</p><p><a class="b" href="https://king.host/registro-de-dominio" target="_blank" rel="noopener">Abrir o KingHost</a></p><p>O registro.br também vende o .com.br, direto no órgão oficial.</p></li>
+<li><h2>2. Escreva o domínio aqui</h2><form class="add" id="fd"><label class="full">Domínio comprado<input name="dom" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="johnatanluccas.com.br"></label></form></li>
+<li><h2>3. Ligue o domínio no Firebase</h2><p>Abra a página, entre com esta mesma conta do Google e toque em Adicionar domínio personalizado. Cole o domínio e siga até aparecerem os códigos.</p><p><a class="b" id="dfb" href="https://console.firebase.google.com/" target="_blank" rel="noopener">Abrir o Firebase</a></p></li>
+<li><h2>4. Cole os códigos no KingHost</h2><p>No painel do KingHost, toque no domínio e em Gerenciar DNS. Adicione uma entrada para cada código que o Firebase mostrou.</p>
+<table class="dns"><thead><tr><th>Tipo</th><th>Host</th><th>Destino</th></tr></thead><tbody><tr><td>TXT</td><td>@</td><td><span id="dtxt"></span></td></tr><tr><td>A</td><td>@</td><td>O número que o Firebase mostrar</td></tr></tbody></table>
+<p>Se já existir outra entrada do tipo A ou AAAA com host @, apague a antiga.</p></li>
+<li><h2>5. Confira</h2><p>Costuma levar algumas horas. O prazo máximo é de um dia para cada etapa.</p><button class="b" id="dver" type="button">Conferir agora</button><p id="dres" role="status"></p></li>
+</ul></section>
+</main>
+<div class="bar"><div class="w"><span id="st" role="status">Tudo publicado</span><button class="volta" id="volta" hidden>Desfazer</button><button class="b" id="pub" disabled>Publicar no site</button></div></div></div>
+<script src="../conteudo.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},C,db=null,ed=-1;
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+document.querySelectorAll('[data-ir]').forEach(function(b){b.onclick=function(){$('tabs').children[+b.dataset.ir].click()}});
+$('volta').onclick=function(){$('volta').hidden=true;$('pub').disabled=true;$('st').textContent='Alterações desfeitas';abrir()};
+function mudou(){$('volta').hidden=false;$('pub').disabled=false;$('st').textContent='Alterações ainda não publicadas'}
+function bt(li,t,f,c){var b=el('button',t,c);b.type='button';b.onclick=f;li.append(b)}
+function mover(a,i){var x=a.splice(i,1)[0];a.splice(i-1,0,x);mudou();ver()}
+function tirar(a,i,n){if(a._c===i){a.splice(i,1);a._c=null;mudou()}else a._c=i;ver()}
+function ver(){
+ var u=$('ls');u.textContent='';C.shows.sort(function(a,b){return a.date<b.date?-1:1});
+ if(!C.shows.length)u.append(el('li','Nenhum show ainda. Adicione o primeiro no formulário.','empty'));
+ C.shows.forEach(function(s,i){var l=el('li'),d=el('div');d.append(el('b',new Date(s.date+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'long',year:'numeric'})),s.city+(s.venue?', '+s.venue:'')+({'sold-out':' (esgotado)',draft:' (rascunho)'}[s.status]||''));l.append(d);
+  bt(l,'Editar',function(){ed=i;['date','city','venue','status','url'].forEach(function(k){$('fs')[k].value=s[k]||''});$('fsb').textContent='Salvar show';$('fs').scrollIntoView({block:'center'})});bt(l,C.shows._c===i?'Confirmar remoção':'Remover',function(){ed=-1;$('fs').reset();$('fsb').textContent='Adicionar show';tirar(C.shows,i)},'x');u.append(l)});
+ u=$('lm');u.textContent='';C.musicas.forEach(function(m,i){var l=el('li'),im=new Image(),d=el('div');im.src=m[3];im.alt='';d.append(el('b',m[0]),String(m[1]||''));l.append(im,d);if(i)bt(l,'Subir',function(){mover(C.musicas,i)});bt(l,C.musicas._c===i?'Confirmar remoção':'Remover',function(){tirar(C.musicas,i)},'x');u.append(l)});
+ u=$('lc');u.textContent='';C.clipes.forEach(function(c,i){var l=el('li'),im=new Image(),d=el('div'),a=c[0]===C.abertura;im.className='v';im.src='https://i.ytimg.com/vi/'+c[0]+'/mqdefault.jpg';im.alt='';d.append(el('b',c[1]),a?'Toca na abertura':'');l.append(im,d);if(!a)bt(l,'Usar na abertura',function(){C.abertura=c[0];mudou();ver()});if(i)bt(l,'Subir',function(){mover(C.clipes,i)});if(!a)bt(l,C.clipes._c===i?'Confirmar remoção':'Remover',function(){tirar(C.clipes,i)},'x');u.append(l)});
+}
+$('fs').onsubmit=function(e){e.preventDefault();var f=e.target,s={};['date','city','venue','status','url'].forEach(function(k){s[k]=f[k].value.trim()});if(ed>=0)C.shows[ed]=s;else C.shows.push(s);ed=-1;$('fsb').textContent='Adicionar show';f.reset();mudou();ver()};
+$('fm').onsubmit=function(e){e.preventDefault();var f=e.target,m=f.link.value.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album)\/([A-Za-z0-9]{22})/);
+ if(!m){$('em').textContent='Este link não é de uma música ou álbum do Spotify. Abra a música, toque em Compartilhar e copie o link.';return}$('em').textContent='';
+ fetch('https://open.spotify.com/oembed?url=https://open.spotify.com/'+m[1]+'/'+m[2]).then(function(r){return r.json()}).catch(function(){return{}}).then(function(o){var n=f.nome.value.trim()||o.title;if(!n){$('em').textContent='Não achei o nome da música. Escreva no campo Nome.';return}
+  C.musicas.unshift([n,f.ano.value,m[1]+':'+m[2],(o.thumbnail_url||'').replace('00001e02','0000b273'),(f.yt.value.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1]||'']);f.reset();mudou();ver()})};
+$('fc').onsubmit=function(e){e.preventDefault();var f=e.target,m=f.link.value.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);if(!m){$('ec').textContent='Este link não é de um vídeo do YouTube. Abra o vídeo, toque em Compartilhar e copie o link.';return}$('ec').textContent='';C.clipes.unshift([m[1],f.nome.value.trim()]);f.reset();mudou();ver()};
+$('fi').onsubmit=function(e){e.preventDefault()};
+$('fi').oninput=function(){var n=$('fi').whatsapp.value.replace(/\D/g,'');C.whatsapp=n?(n.length<=11?'55'+n:n):'';C.historia=$('fi').historia.value.trim();mudou()};
+/* aba Domínio */
+var PROJ='';
+function dominio(p){PROJ=p;$('dtxt').textContent='hosting-site='+p;$('dfb').href='https://console.firebase.google.com/project/'+p+'/hosting/sites';try{$('fd').dom.value=localStorage.getItem('jl-dominio')||''}catch(e){}}
+function limpo(){return $('fd').dom.value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[\/\s].*$/,'')}
+$('fd').onsubmit=function(e){e.preventDefault()};$('fd').dom.onchange=function(){try{localStorage.setItem('jl-dominio',limpo())}catch(e){}};
+function dns(n,t){return fetch('https://dns.google/resolve?name='+encodeURIComponent(n)+'&type='+t).then(function(r){return r.json()}).then(function(j){return {existe:j.Status!==3,l:(j.Answer||[]).map(function(a){return a.data.replace(/^"|"$/g,'')})}})}
+$('dver').onclick=function(){var d=limpo(),o=$('dres');if(!/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(d)){o.textContent='Escreva o domínio no passo 2 primeiro. Exemplo: johnatanluccas.com.br';return}
+ o.textContent='Conferindo';Promise.all([dns(d,'A'),dns(d,'TXT'),dns(PROJ+'.web.app','A')]).then(function(r){
+  if(!r[0].existe){o.textContent='O domínio '+d+' ainda não existe na internet. Se você acabou de comprar, espere algumas horas.';return}
+  if(!r[1].l.some(function(x){return x==='hosting-site='+PROJ})){o.textContent='Falta a entrada TXT, ou ela ainda não chegou. Confira se está igual à do passo 4.';return}
+  if(!r[0].l.length){o.textContent='A entrada TXT está certa. Falta a entrada A.';return}
+  return fetch('https://'+d+'/',{mode:'no-cors',cache:'no-store'}).then(function(){o.textContent='O domínio responde. Abra https://'+d+' e veja se é o seu site. Se aparecer outra página, a entrada A antiga ainda está lá.'},function(){o.textContent='Os códigos chegaram. Falta o cadeado de segurança, que o Google cria sozinho em até um dia.'})
+ }).catch(function(){o.textContent='Não consegui conferir. Veja a internet e tente de novo.'})};
+$('pub').onclick=function(){$('pub').disabled=true;$('volta').hidden=true;$('st').textContent='Publicando';
+ var j=JSON.stringify(C);(db?db.doc('site/publico').set({json:j,quando:new Date()}):Promise.resolve(localStorage.setItem('jl-conteudo',j))).then(function(){$('st').textContent='Publicado. Atualize o site para ver.'},function(){$('pub').disabled=false;$('st').textContent='Não foi publicado. Confira a internet e se esta conta tem permissão.'})};
+addEventListener('beforeunload',function(e){if(!$('pub').disabled)e.preventDefault()});
+var se=[].slice.call(document.querySelectorAll('main section'));se.forEach(function(s,i){var b=el('button',s.dataset.t);b.setAttribute('role','tab');b.setAttribute('aria-selected',!i);b.onclick=function(){se.forEach(function(x,k){x.hidden=k!==i;$('tabs').children[k].setAttribute('aria-selected',k===i)});scrollTo(0,0)};$('tabs').append(b)});
+function abrir(){buscarPublicado().then(function(x){C=JSON.parse(JSON.stringify(juntar(x)));$('fi').whatsapp.value=C.whatsapp;$('fi').historia.value=C.historia;ver();$('login').hidden=true;$('app').hidden=false})}
+function js(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)})}
+if(LOCAL){dominio('johnatan-luccas');$('st').textContent='Modo de teste: salva só neste navegador';abrir();return}
+$('login').hidden=false;
+configFirebase().then(function(c){if(c&&!/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){location.replace('https://'+c.projectId+'.web.app/painel/');return}if(!c){$('lmsg').textContent='O painel começa a funcionar quando o site for publicado no Firebase.';return}
+ var v='https://www.gstatic.com/firebasejs/10.12.0/firebase-';
+ dominio(c.projectId); return js(v+'app-compat.js').then(function(){return Promise.all([js(v+'auth-compat.js'),js(v+'firestore-compat.js')])}).then(function(){if(/\.web\.app$/.test(location.hostname))c.authDomain=location.hostname;firebase.initializeApp(c);$('google').hidden=false;
+  $('google').onclick=function(){firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(){$('lerr').textContent='O login não foi concluído. Tente de novo.'})};
+  $('sair').hidden=false;$('sair').onclick=function(){firebase.auth().signOut().then(function(){location.reload()})};
+  firebase.auth().onAuthStateChanged(function(u){if(!u)return;db=firebase.firestore();db.doc('acesso/teste').get().then(abrir,function(){db=null;firebase.auth().signOut();$('lerr').textContent='A conta '+u.email+' não tem permissão para editar.'})})})
+}).catch(function(){$('lerr').textContent='O painel não carregou. Confira a internet e atualize a página.'});
+})();
+</script></body></html>
