@@ -20,7 +20,7 @@ carregarConteudo().then(function(C){
   var tocaTV=false;
   function mostra(on){ligado=on;$('som').classList.toggle('on',on);$('som').setAttribute('aria-label',on?'Desligar o som':'Ligar o som');pinta()}
   /* arquivo próprio (vídeo ou música) com os mesmos comandos do player do YouTube */
-  var SOM={'Cti-l7P3nH8':'saidinha.m4a'},TRECHO=88.92; // segundo da música em que começa o trecho do vídeo
+  var SOM={'Cti-l7P3nH8':'saidinha.m4a'},TRECHO=98.72; // segundo da música em que começa o trecho do vídeo
   function aparelho(el,ev,som){var p={proprio:true,el:el,som:som,
     getPlayerState:function(){return el.ended?0:el.paused?2:el.readyState<3?3:1},playVideo:function(){var r=el.play();if(r&&r.catch)r.catch(function(){})},pauseVideo:function(){el.pause()},
     seekTo:function(t){try{el.currentTime=t}catch(e){}},getCurrentTime:function(){return el.currentTime||0},getDuration:function(){return isFinite(el.duration)?el.duration:0},getPlaybackQuality:function(){return 'hd1080'},
@@ -67,6 +67,8 @@ carregarConteudo().then(function(C){
       MIDIA=[];d.remove();som.pause();PROPRIO=false;musica=null;rodou=false;raiz.classList.remove('rodando');ABRE=clipeDaTela(C.abertura);montaClipe(ABRE);if(window.YT&&YT.Player)clipe();else window.onYouTubeIframeAPIReady=clipe;pedeYT()}
     /* girou o celular: troca pelo corte certo, no mesmo segundo */
     matchMedia('(max-aspect-ratio:1/1)').addEventListener('change',function(){if(!PROPRIO)return;var t=d.currentTime;d.src=fita();d.currentTime=t;musica.playVideo()});
+    /* internet caiu de ritmo: troca o Full HD pela versão leve no mesmo segundo */
+    var preso=0;d.addEventListener('waiting',function(){clearTimeout(preso);preso=setTimeout(function(){if(!PROPRIO||fitaLeve||d.readyState>2)return;fitaLeve=true;var n=fita();if(d.src.indexOf(n)>=0)return;var t=d.currentTime;d.src=n;d.currentTime=t;musica.playVideo()},2500)});
     if(d.falhou||d.error)falha();else if(!d.paused&&d.readyState>2)entrou(eu);else musica.playVideo()}
   function clipe(){if(musica||!$('yt-abre'))return;if(PROPRIO){fitaPropria();return}var baixo=false,refez=false,eu=musica=new YT.Player('yt-abre',{events:{
     onReady:function(e){if(eu!==musica)return;var p=e.target;if($('yt-abre').dataset.v!==ABRE)p.loadVideoById(ABRE);else if(p.getPlayerState()===1)entrou(p);else p.playVideo()},
@@ -108,7 +110,9 @@ carregarConteudo().then(function(C){
     var perto=function(el,m,f){new IntersectionObserver(function(x,o){if(x[0].isIntersecting){o.disconnect();f()}},{rootMargin:m}).observe(el)};
     if(!FONE&&MUSICAS.length)perto($('musicas'),'200px',function(){if(MUSICAS.some(audio)&&window.YT&&YT.Player)criaTV(audio(MUSICAS[0])||audio(MUSICAS.filter(audio)[0]),false)});
     if(!FONE&&CLIPES.length)perto($('videos'),'300px',function(){var t=$('rolo').querySelector('.tela');if(t&&t.prepara)t.prepara()});
-    perto($('insta'),'900px',function(){$('ig').src=$('ig').dataset.src})}
+    setTimeout(instagram,FONE?2500:1500);perto($('destaque'),'1200px',instagram)}
+  /* o Instagram começa a carregar logo depois do clipe, para já estar pronto quando a pessoa chegar nele */
+  function instagram(){if(instagram.ja)return;instagram.ja=true;[].forEach.call(document.querySelectorAll('iframe[data-src]'),function(f){f.onload=function(){f.parentNode.classList.add('pronto')};f.src=f.dataset.src})}
   setTimeout(depois,5000);addEventListener('scroll',function(){solta()},{passive:true,once:true});
 
   /* ---------- carrossel de capas: a mais nova no centro, as outras alternando dos lados ---------- */

@@ -22,8 +22,9 @@
 <link rel="preconnect" href="https://www.google.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.instagram.com">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="estilo.css?v=11">
+<link rel="stylesheet" href="estilo.css?v=13">
 <script>document.documentElement.className='js'+(navigator.hardwareConcurrency>=8&&!(navigator.connection&&(navigator.connection.saveData||navigator.connection.downlink<8))?' forte':'')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Johnatan Luccas","jobTitle":"Cantor","homeLocation":"Curitiba, PR","sameAs":["https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy","https://www.youtube.com/@johnatanluccas7463","https://www.instagram.com/jlcantor_"]}</script>
 </head>
@@ -52,7 +53,9 @@ window.MIDIA=['https://leonardorlf.github.io/johnatan-luccas/site/midia/','midia
 window.temFita=function(v){return v==='dDpAcXFo8-4'&&MIDIA.length>0};
 window.clipeDaTela=function(v){return !temFita(v)&&R.classList.contains('fone')&&v==='dDpAcXFo8-4'?'N2cstR5-d50':v};
 window.inicioDoClipe=function(v){return R.classList.contains('fone')&&v==='N2cstR5-d50'?42:0};
-window.fita=function(){return MIDIA[0]+'saidinha-'+(matchMedia('(max-aspect-ratio:1/1)').matches?'celular':'computador')+'.mp4'};
+/* em pé: Full HD, ou a versão leve em internet fraca; deitado e computador: o original */
+window.fitaLeve=false;try{var N=navigator.connection;fitaLeve=!!N&&(N.saveData||N.downlink<6)}catch(e){}
+window.fita=function(){return MIDIA[0]+'saidinha-'+(matchMedia('(max-aspect-ratio:1/1)').matches?fitaLeve?'leve':'celular':'computador')+'.mp4?3'};
 window.montaClipe=function(v){if(temFita(v)){var d=document.createElement('video');R.classList.add('proprio');
 d.id='yt-abre';d.dataset.v=v;d.muted=d.defaultMuted=d.loop=d.autoplay=d.playsInline=true;d.setAttribute('muted','');d.setAttribute('playsinline','');d.tabIndex=-1;d.setAttribute('aria-hidden','true');d.disableRemotePlayback=true;
 d.onerror=function(){d.falhou=true};d.src=fita();caixa.append(d);return}R.classList.remove('proprio');var f=document.createElement('iframe');
@@ -73,6 +76,12 @@ caixa.append(f)};montaClipe(clipeDaTela(v))})()</script></div>
   <div class="cab wrap"><h2>Vídeos</h2><div class="setas"><button class="vidro" type="button" aria-label="Vídeo anterior" data-ir="-1" data-de="rolo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button class="vidro" type="button" aria-label="Próximo vídeo" data-ir="1" data-de="rolo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button></div></div>
   <ul class="rolo" id="rolo"></ul>
 </section>
+
+<section class="destaque wrap" id="destaque"><div><h2>Leo, da dupla com Victor, no palco com Johnatan</h2>
+  <p>Em dezembro de 2026, Leo apareceu de surpresa na Folks Curitiba durante a apresentação de Johnatan, subiu ao palco e cantou por cerca de 20 minutos.</p>
+  <blockquote>“Foi suficiente pra realizar um sonho meu!”<cite>Johnatan Luccas, à Banda B</cite></blockquote>
+  <div class="bts"><a class="bt" href="https://www.bandab.com.br/cultura/geral/leo-da-dupla-com-victor-vai-para-a-balada-apos-show-em-curitiba/" target="_blank" rel="noopener">Ler na Banda B</a><a href="https://www.instagram.com/reel/DhNsFFzv1gJ/" target="_blank" rel="noopener">Ver no Instagram</a></div></div>
+  <div class="reel"><iframe data-src="https://www.instagram.com/reel/DhNsFFzv1gJ/embed/" title="Vídeo da Banda B: Leo canta com Johnatan Luccas" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe></div></section>
 
 <section class="agenda wrap" id="agenda"><div class="painel"><img src="fotos/bar.webp" alt="" loading="lazy">
   <div class="dentro vidro" data-fosco="7"><h2>Agenda</h2><div id="sem"><p>Novas datas em breve</p><a class="bt" href="#contato">Contratar show</a></div><ul id="shows"></ul></div></div></section>
@@ -96,7 +105,7 @@ caixa.append(f)};montaClipe(clipeDaTela(v))})()</script></div>
   <div class="pe"><small>© 2026 Johnatan Luccas</small><div class="redes"><a href="https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy" target="_blank" rel="noopener" aria-label="Spotify"><svg aria-hidden="true"><use href="#spotify"/></svg></a><a href="https://www.youtube.com/@johnatanluccas7463" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#youtube"/></svg></a><a href="https://www.instagram.com/jlcantor_" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#instagram"/></svg></a></div></div></footer>
 
 <div class="barra" id="barra"><div class="tv" aria-hidden="true"><div id="tv"></div></div><img id="t-capa" class="t" alt="" width="48" height="48"><div class="t faixa-t"><p id="nome"></p><input id="t-tempo" type="range" min="0" max="1000" value="0" step="1" aria-label="Tempo da música"></div><button id="t-toca" class="t" type="button" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="i-pausa" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z"/><path class="i-toca" d="M5 2.6v14.8L17 10z"/></svg></button><button id="t-prox" class="t" type="button" aria-label="Próxima música"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3v14l9.5-7zM14 3h3v14h-3z"/></svg></button><div class="spot"><div id="spot"></div></div><button id="fecha" type="button" aria-label="Fechar o player"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l16 16M18 2 2 18"/></svg></button><a id="direto" href="https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy" target="_blank" rel="noopener" hidden></a></div>
-<script src="conteudo.js?v=11"></script>
-<script src="site.js?v=11"></script>
+<script src="conteudo.js?v=13"></script>
+<script src="site.js?v=13"></script>
 </body>
 </html>

@@ -92,7 +92,12 @@ h2{font-weight:450;font-size:clamp(2rem,3.6vw,3.5rem);line-height:1.05;letter-sp
 /* instagram */
 .insta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,110px);align-items:center;padding-block:var(--v)}
 .insta h2{margin-bottom:26px}
-.ig{height:clamp(480px,52vw,700px);border-radius:var(--r);overflow:hidden;background:#fff}.ig iframe{width:calc(100% + 18px);height:100%}
+.ig,.reel{position:relative;border-radius:var(--r);overflow:hidden;background:#1b110c}.ig{height:clamp(480px,52vw,700px)}.ig iframe,.reel iframe{opacity:0;transition:opacity .4s}.pronto iframe{opacity:1}
+.ig:not(.pronto)::after,.reel:not(.pronto)::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;animation:roda .8s linear infinite}
+.destaque{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,7vw,120px);align-items:center;padding-block:var(--v)}.destaque h2{text-wrap:balance;margin-bottom:22px}.destaque p{max-width:46ch;opacity:.85}
+.destaque blockquote{margin:30px 0 34px;font-size:clamp(1.375rem,2.2vw,1.875rem);line-height:1.25;text-wrap:balance}.destaque cite{display:block;margin-top:10px;font-size:1rem;font-style:normal;opacity:.75}.destaque .bts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}.destaque .bts a:last-child{padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+/* cabeçalho do Instagram (54px) mais o vídeo, sem os botões de baixo */
+.reel{width:100%;max-width:420px;justify-self:center;height:0;padding-bottom:calc(min(100%,420px)*1.25 + 50px)}.reel iframe{position:absolute;inset:0 auto auto 0;width:100%;height:calc(100% + 260px)}.ig iframe{width:calc(100% + 18px);height:100%}
 
 /* contato */
 .linhas{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:auto;font-size:clamp(1.25rem,2vw,1.75rem);letter-spacing:-.01em}.linhas a:hover{color:#E3C5A6}.contato .dentro{gap:26px}
@@ -138,7 +143,7 @@ footer{padding-block:clamp(70px,9vw,140px) 30px;color:var(--mudo)}footer small{f
   .agenda li{grid-template-columns:68px minmax(0,1fr) auto;align-items:start;gap:4px 12px}.agenda li>:nth-child(3){grid-column:2;justify-self:start}.agenda li .bt{min-height:44px;padding:0 18px;margin-top:6px}
   .bio{height:auto}.fixo{position:relative;height:auto;display:block;-webkit-mask:linear-gradient(transparent 3px,#000 18vw);mask:linear-gradient(transparent 3px,#000 18vw)}.fixo>img{-webkit-mask:none;mask:none;position:relative;right:0;width:100%;height:auto;aspect-ratio:1/1.06;object-position:46% 0}
   .fixo::after{background:linear-gradient(#000,transparent 16vw,transparent 62vw,#000 104vw)}.texto{max-width:none;margin-top:-4vw}
-  .insta{grid-template-columns:minmax(0,1fr)}.ig{height:calc(66.7vw + 118px)}.ig iframe{width:100%}
+  .insta,.destaque{grid-template-columns:minmax(0,1fr)}.ig{height:calc(66.7vw + 118px)}.ig iframe{width:100%}
 }
 @media (max-width:600px){.topo .bt{display:none}}@media (max-width:345px){.video button#t-prox{display:none}.topo{padding-inline:14px}.marca{font-size:.9375rem}.som,.burger{width:42px;height:42px}}
 /* celular deitado e janelas baixas */
@@ -170,7 +175,7 @@ footer{padding-block:clamp(70px,9vw,140px) 30px;color:var(--mudo)}footer small{f
 .proprio .vid{left:0;top:0;width:100%;height:100%;transform:none;transition:opacity .25s}.vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.proprio .quadro picture img{animation:none}
 /* animações ligadas à rolagem, feitas pelo próprio navegador; onde não há suporte, tudo aparece parado e completo */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-  .cab h2,.dentro h2,.insta h2,.bio h2{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  .cab h2,.dentro h2,.insta h2,.destaque h2,.bio h2{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
   @keyframes sobe{from{opacity:0;transform:translateY(90px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(-20% 0 -20% 0)}}
   .musicas{view-timeline:--mus block}
   .faixa li{animation:leque linear both;animation-timeline:--mus;animation-range:entry 10% entry 95%}
