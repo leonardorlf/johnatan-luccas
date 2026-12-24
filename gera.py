@@ -23,7 +23,7 @@ dom=passos([
 T=f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Um presente para Johnatan</title>
 <meta name="claude:search" content="Página de entrega do site do cantor Johnatan Luccas. Reúne o link do site, o do painel, o passo a passo para publicar na conta dele, usar o painel e ligar o domínio, e um texto pronto para copiar e colar em uma IA. Visual preto e marrom com foto de palco. Guia, manual, handover.">
-<meta property="og:title" content="Um presente para você, Johnatan"><meta property="og:description" content="Clique para abrir."><meta property="og:image" content="https://leonardorlf.github.io/johnatan-luccas/presente.jpg"><link rel="icon" href="icone.svg?2" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta property="og:title" content="Um presente para você, Johnatan"><meta property="og:description" content="Clique para abrir."><meta property="og:image" content="https://leonardorlf.github.io/johnatan-luccas/presente.jpg?3"><link rel="icon" href="icone.svg?2" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap">
 <style>
 :root{{color-scheme:dark;--bg:#000;--m:#2a160d;--c:#efe6df;--t:#c9b8ab}}

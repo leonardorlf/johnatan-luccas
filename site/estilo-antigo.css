@@ -95,5 +95,3 @@ footer{padding-top:8vw;padding-bottom:2.4vw;color:#B9ADA2}.assina{color:#fff;dis
 }
 /* o YouTube não abriu neste aparelho: link direto */
 .fora-yt{position:absolute;z-index:3;right:1.2vw;bottom:1.4vw}.rodou .fora-yt{display:none}
-.ficha-ap{position:fixed;z-index:90;left:50%;top:50%;width:46vw;margin-left:-23vw;transform:translateY(-50%);padding:2vw 2.4vw;border-radius:1.6vw;background:#1c110c;border:1px solid rgba(255,255,255,.4);line-height:1.75}.ficha-ap b{display:inline-block;width:15vw;color:#C9B8AB}.ficha-ap small{display:block;margin:1vw 0;font-size:.95vw;line-height:1.4;color:#C9B8AB;word-wrap:break-word}
-@media (max-width:760px) and (orientation:portrait){.ficha-ap{width:90vw;margin-left:-45vw;padding:6vw;border-radius:5vw;font-size:4vw}.ficha-ap b{display:block;width:auto;margin-top:1vw;line-height:1.3}.ficha-ap small{font-size:3.2vw;margin:3vw 0}}
