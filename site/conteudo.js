@@ -1,7 +1,7 @@
 /* Conteúdo do site. Com o Firebase ligado, vale o que for publicado em /painel. */
 var CONTEUDO_PADRAO = {
   whatsapp: '5541996505062', // telefone de shows publicado no Instagram dele
-  email: 'contatojluccas@gmail.com',
+  email: 'johnatanluccas@outlook.com',
   abertura: 'dDpAcXFo8-4',
   historia: '',
   /* nome, ano, Spotify, capa, áudio completo no YouTube oficial (canal Topic, da distribuidora) */
@@ -33,6 +33,7 @@ function juntar(x) {
   lista('shows', function (s) { return s && /^\d{4}-\d\d-\d\d$/.test(s.date); });
   if (!id.test(o.abertura)) o.abertura = P.abertura;
   o.whatsapp = String(o.whatsapp || '').replace(/\D/g, '');
+  if (o.email === 'contatojluccas@gmail.com') o.email = P.email; // endereço antigo guardado no navegador
   ['email', 'historia'].forEach(function (k) { if (typeof o[k] !== 'string') o[k] = P[k]; });
   return o;
 }

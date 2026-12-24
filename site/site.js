@@ -37,11 +37,11 @@ carregarConteudo().then(function(C){
     $('leo-ver').onclick=function(){toca(n)};[].forEach.call(bs,function(b,i){b.onclick=function(){toca(i)}});
     new IntersectionObserver(function(x){vendo=x[x.length-1].isIntersecting;if(vendo){if(!som)quieto(amostra)}else if(!document.fullscreenElement)v.pause()},{threshold:.35}).observe(v);
     document.addEventListener('visibilitychange',function(){if(!som){if(document.hidden)v.pause();else amostra()}});
-    return{para:para}})();
+    return{para:para,tocando:function(){return som&&!v.paused}}})();
 
   /* ---------- som: o clipe entra mudo na hora; o som abre em seguida se o navegador deixar, senão no primeiro toque ---------- */
-  var musica=null,sp=null,ligado=false,esperando=false,quer=true,escolheu=false,rodou=false;
-  try{quer=localStorage.getItem('jl-som')!=='0'}catch(e){}
+  var musica=null,sp=null,ligado=false,esperando=false,vontade=true,escolheu=false,rodou=false;
+  try{localStorage.removeItem('jl-som')}catch(e){} // desligar o som vale só para esta visita
   var tocaTV=false;
   function mostra(on){ligado=on;$('som').classList.toggle('on',on);$('som').setAttribute('aria-label',on?'Desligar o som':'Ligar o som');pinta()}
   /* arquivo próprio (vídeo ou música) com os mesmos comandos do player do YouTube */
@@ -50,7 +50,7 @@ carregarConteudo().then(function(C){
     getPlayerState:function(){return el.ended?0:el.paused?2:el.readyState<3?3:1},playVideo:function(){var r=el.play();if(r&&r.catch)r.catch(function(){})},pauseVideo:function(){el.pause()},
     seekTo:function(t){try{el.currentTime=t}catch(e){}},getCurrentTime:function(){return el.currentTime||0},getDuration:function(){return isFinite(el.duration)?el.duration:0},getPlaybackQuality:function(){return 'hd1080'},
     /* o som do clipe é a música inteira, começando no mesmo ponto do vídeo; depois ela segue até o fim */
-    unMute:function(){if(!som)return;if(som.paused){som.currentTime=som.volta?som.currentTime:TRECHO+el.currentTime;som.volta=true;var r=som.play();if(r&&r.catch)r.catch(function(){som.volta=false})}},
+    unMute:function(){if(!som)return;if(som.paused){som.currentTime=som.volta?som.currentTime:TRECHO+el.currentTime;som.volta=true;var r=som.play();if(r&&r.catch)r.catch(function(e){som.volta=false;if(e&&e.name==='NotAllowedError'&&musica===p){mostra(false);esperando=vontade}})}},
     mute:function(){if(som)som.pause()},isMuted:function(){return !som||som.paused},setVolume:function(){},loadVideoById:function(){}};
     var manda=function(n){return function(){ev.onStateChange({data:n,target:p})}};
     el.addEventListener('playing',manda(1));el.addEventListener('pause',manda(2));el.addEventListener('ended',manda(0));el.addEventListener('error',function(){ev.onError(p)});return p}
@@ -70,16 +70,19 @@ carregarConteudo().then(function(C){
       if(pano)cobrindo=setTimeout(function(){raiz.classList.remove('pano')},4000)},pano?60:3200)}
   if(FONE&&!calmo&&!PROPRIO)[['fotos/bar.webp','34%'],['fotos/contato.webp','62%']].forEach(function(f,i){var im=new Image();im.alt='';im.className='filme';im.style.animationDelay=(2+i*3)+'s';im.style.objectPosition=f[1]+' 0';if(i)fila.push(function(){im.src=f[0]});else im.src=f[0];document.querySelector('.quadro .vid').before(im)});
   function cala(){escolheu=true;esperando=false;if(musica&&musica.mute){musica.mute();if(!naTela)musica.pauseVideo()}mostra(false)}
-  function guarda(v){try{localStorage.setItem('jl-som',v)}catch(e){}}
-  $('som').onclick=function(){if(ligado){cala();guarda('0')}else{toca(false);guarda('1')}};
+  $('som').onclick=function(){vontade=!ligado;if(ligado)cala();else toca(false)};
+  /* voltou ao topo e nada mais está tocando: o som do clipe volta, a não ser que a pessoa o tenha desligado */
+  var tocou=false;function volta(){if(!vontade||!tocou||ligado||!rodou||!naTela||tvPedida||pedida||aberto||leo.tocando())return;toca(false)}
+  ['pointerup','click','keydown'].forEach(function(t){addEventListener(t,function(){tocou=true},{passive:true,capture:true})});
   function primeiro(e){if(!esperando)return;if(e.target.closest&&e.target.closest('#som,[data-ouvir],#rolo button,#noite,a[target],a[href^="tel:"],a[href^="mailto:"]')){esperando=false;return}toca(false)}
-  ['pointerup','touchend','keydown'].forEach(function(t){addEventListener(t,primeiro,{passive:true})});
+  ['pointerup','touchend','click','keydown'].forEach(function(t){addEventListener(t,primeiro,{passive:true})});
+  addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')primeiro(e)},{passive:true});
   function semLegenda(p){try{p.unloadModule('captions');p.setOption('captions','track',{})}catch(x){}}
   /* pergunta ao navegador, com um áudio vazio, se a página pode tocar som sem toque */
   function podeSom(){try{var a=new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');return Promise.resolve(a.play()).then(function(){a.pause();return true},function(){return false})}catch(e){return Promise.resolve(false)}}
   function entrou(p){if(rodou)return;rodou=true;semLegenda(p);cobre();depois();setTimeout(mede,1200);
     if(pedeSom){pedeSom=false;escolheu=true;p.unMute();p.setVolume(100);mostra(true);return}
-    if(!quer||escolheu)return;podeSom().then(function(ok){if(escolheu)return;if(!ok){esperando=true;return}
+    if(!vontade||escolheu)return;podeSom().then(function(ok){if(escolheu)return;if(!ok){esperando=true;return}
       p.unMute();p.setVolume(100);mostra(true);setTimeout(function(){if(ligado&&!escolheu&&(p.isMuted()||p.getPlayerState()===2)){p.mute();p.playVideo();mostra(false);esperando=true}},900)})}
   var naTela=true,pedeSom=false,saiu=0;
   /* celular: um player do YouTube de cada vez, porque dois ou três juntos estouram a memória do navegador */
@@ -112,7 +115,7 @@ carregarConteudo().then(function(C){
   /* mudo e fora da tela, o clipe descansa */
   new IntersectionObserver(function(x){naTela=x[x.length-1].isIntersecting;
     if(FONE&&!PROPRIO){clearTimeout(saiu);if(naTela){if(aberto)fechaVideo();remonta()}else saiu=setTimeout(function(){if(!naTela&&!ligado)desmonta()},1200);return}
-    if(!rodou||ligado)return;if(naTela){cobre();musica.playVideo()}else musica.pauseVideo()}).observe($('inicio'));
+    if(!rodou||ligado)return;if(naTela){cobre();musica.playVideo();setTimeout(volta,350)}else musica.pauseVideo()}).observe($('inicio'));
   /* vigia: se o navegador derrubar o quadro do YouTube, a foto volta na hora e o player é refeito */
   var sinais=new Map(),quedas=0;
   addEventListener('message',function(e){if(e.origin==='https://www.youtube.com')sinais.set(e.source,0)});

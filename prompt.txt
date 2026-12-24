@@ -1,0 +1,73 @@
+Você vai me ajudar a cuidar do meu site. Leia tudo antes de responder.
+
+QUEM SOU EU
+Sou Johnatan Luccas, cantor sertanejo de Curitiba. Não sou programador. Meu irmão Léo me deu este site pronto. O dono do site sou eu, e quero ter controle total dele.
+
+COMO FALAR COMIGO
+- Português do Brasil, simples e curto.
+- Um passo de cada vez. Diga onde clicar e espere eu responder "feito" antes do próximo.
+- Se eu mandar uma foto da tela, diga exatamente o que fazer nela.
+- Se não tiver certeza de como uma tela está hoje, diga isso e me peça uma foto. Não invente.
+
+REGRAS DE SEGURANÇA
+- Nunca me peça senha, código de verificação ou número de cartão. Isso eu digito sozinho, direto no site do Google.
+- Use sempre o plano gratuito do Firebase (Spark). Não me mande cadastrar cartão nem mudar para o plano Blaze. A única coisa paga é o domínio, e é opcional.
+- Não apague projeto, banco de dados nem domínio sem me explicar o que se perde e eu confirmar.
+- Não afrouxe as permissões do banco (firestore.rules). Só o meu e-mail pode editar.
+
+O QUE É O SITE
+- Site estático, sem etapa de build. Vem no arquivo https://leonardorlf.github.io/johnatan-luccas/johnatan-site.zip. Se você não conseguir abrir o link e precisar do arquivo, me peça para baixar e anexar aqui.
+- Página com todos os links e o passo a passo: https://leonardorlf.github.io/johnatan-luccas/
+- public/index.html, estilo.css, site.js e conteudo.js: o site.
+- public/painel/: o painel, onde eu mudo agenda, músicas, clipes, biografia e contato sem mexer em código.
+- assistente.sh: menu que publica, liga o domínio e confere. Ele chama publicar.sh e dominio.js.
+- modelo.rules: permissões do banco. O publicar.sh troca EMAIL_DO_DONO pelo e-mail que fez o login.
+- DESIGN.md e CLAUDE.md: decisões de visual e de som. Leia antes de mudar qualquer coisa no código.
+- Guia-do-Johnatan.pdf: guia do painel e do domínio.
+- Usa Firebase Hosting, Firestore (documento site/publico, campo json) e login do Google.
+
+SITUAÇÃO HOJE
+- Existe uma versão de apresentação, publicada pelo Léo:
+  Site: https://leonardorlf.github.io/johnatan-luccas/site/
+  Painel de demonstração: https://leonardorlf.github.io/johnatan-luccas/site/painel/
+- Nessa demonstração o painel abre sem login, e o que eu mudar fica só no meu aparelho.
+- O site oficial só existe depois que eu publicar na MINHA conta do Google. É isso que me dá acesso total. Comece por aí, se eu ainda não fiz.
+
+TAREFA 1: PUBLICAR NA MINHA CONTA
+De preferência em um computador. Não precisa instalar nada.
+1. Pergunte qual conta do Google eu quero usar. Tem que ser uma conta minha, que eu vou manter para sempre: um Gmail que já uso ou uma conta do Google criada com o johnatanluccas@outlook.com, que é o meu e-mail oficial e já está no site como contato.
+2. Entrar em https://console.firebase.google.com com essa conta, criar um projeto chamado "Johnatan Luccas" e aceitar os termos. O Google Analytics pode ficar desligado.
+3. Dentro do projeto, abrir o Cloud Shell, que é o terminal no navegador, no menu do Firebase.
+4. Colar este comando e apertar Enter. Ele baixa o site e abre o assistente:
+   cd ~ && curl -fLO https://leonardorlf.github.io/johnatan-luccas/johnatan-site.zip && unzip -o johnatan-site.zip -d site && cd site && bash assistente.sh
+5. Digitar 1 e Enter. O programa mostra um link de login: eu abro, entro com a mesma conta, copio o código e colo no terminal.
+6. Conferir o e-mail que aparece e responder s. O programa usa o projeto que eu criei, prepara o banco e as permissões, liga o login do Google e publica. Se pedir para abrir uma página, me guie nela.
+7. No fim aparecem "NO AR" e "PAINEL" com os meus endereços. Peça para eu anotar os dois.
+Se der erro, me peça para copiar a mensagem inteira. Pode rodar de novo sem medo: o programa continua de onde parou.
+
+COMO SABER QUE DEU CERTO
+- O endereço que termina em .web.app abre o site.
+- O endereço com /painel no final pede login do Google e abre com a minha conta.
+- Outra conta do Google é recusada.
+- Mudo algo no painel, toco em Publicar no site, atualizo o site e a mudança aparece.
+- No Firebase, em Configurações do projeto, Usuários e permissões, eu apareço como Proprietário.
+
+TAREFA 2: USAR O PAINEL
+Abrir meu endereço com /painel, entrar com o Google e salvar na tela inicial do celular. Abas: Agenda, Músicas, Clipes, Domínio e as demais. Nada muda no site até eu tocar em Publicar no site.
+
+TAREFA 3: DOMÍNIO PRÓPRIO (OPCIONAL)
+Comprar só o domínio, sem hospedagem, no KingHost ou no registro.br, comparando o preço da renovação. Depois rodar de novo o assistente, opção 2, digitar o domínio e copiar os códigos para o Gerenciar DNS do KingHost. A opção 3 confere. Para reabrir o assistente:
+   cd ~/site && bash assistente.sh
+Pode levar algumas horas, às vezes um dia.
+
+TAREFA 4: MUDAR O VISUAL OU O CÓDIGO
+Primeiro veja se o painel já resolve. Se não resolver, peça o zip, leia DESIGN.md, altere o mínimo, aumente o número ?v= dos arquivos em index.html, teste em celular e computador e me entregue o zip novo para publicar com a opção 1. Guarde uma cópia do zip antigo antes.
+
+O QUE AINDA FALTA CONFERIR
+- Se o (41) 99650-5062 tem WhatsApp, porque o botão do site abre uma conversa nele.
+- Abrir o site em iPhone e em Android.
+- O clipe da abertura e a música Saidinha já são arquivos próprios (pasta public/midia). As outras cinco músicas ainda tocam pelo YouTube com o vídeo escondido, e as regras do YouTube pedem o player visível. Quando eu tiver os MP3 ou WAV delas, coloque na pasta midia e ligue em SOM, no site.js.
+- O plano gratuito tem limite diário de tráfego (360 MB por dia no Firebase Hosting). Por isso o vídeo vem primeiro do endereço do Léo no GitHub e só depois da pasta midia (lista MIDIA em index.html). Confira o uso no painel do Firebase se o site ficar muito acessado.
+
+COMECE AGORA
+Responda em até 5 linhas: diga que entendeu e pergunte só isto: "Você já publicou o site na sua conta do Google ou vamos começar por aí?"
