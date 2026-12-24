@@ -23,6 +23,22 @@ carregarConteudo().then(function(C){
   if(ZAP){var n=ZAP.replace(/^55/,''),u='https://wa.me/'+ZAP;$('c-fone').href='tel:+'+ZAP;$('c-fone').removeAttribute('target');$('c-fone').removeAttribute('rel');$('c-zap').href=u+'?text='+encodeURIComponent('Olá! Gostaria de contratar o show do Johnatan Luccas.');$('c-fone').textContent='('+n.slice(0,2)+') '+n.slice(2,-4)+'-'+n.slice(-4);$('c-zap').textContent='Falar no WhatsApp'}
   if(C.email){$('c-mail').hidden=false;$('c-mail').href='mailto:'+C.email;$('c-mail').textContent=C.email}
 
+  /* ---------- noite com o Leo: três vídeos próprios num só <video>. Na tela, passa mudo; no toque, recomeça com som; no fim, vem o próximo ---------- */
+  var leo=(function(){var v=$('leo'),cx=$('noite'),L=[[1,4],[2,17],[3,24]],n=0,k=0,som=false,vendo=false,bs=cx.querySelectorAll('[data-leo]'),MID=(window.MIDIA||['midia/']).concat('midia/');
+    function fonte(t){v.src=MID[k]+'leo-'+L[n][0]+'.mp4'+(t?'#t='+t:'')}
+    function roda(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
+    function escolhe(i){n=i;v.poster='fotos/leo-'+L[i][0]+'.webp';[].forEach.call(bs,function(b,j){b.setAttribute('aria-pressed',j===i)})}
+    function amostra(){if(som||!vendo||calmo||document.hidden||(navigator.connection||{}).saveData)return;v.muted=true;v.loop=true;if(!v.getAttribute('src'))fonte(L[n][1]);roda()}
+    function toca(i){cala();paraMusica(true);if(FONE){if(tv)largaTV();esfria()}fechaVideo();var outro=i!==n||!v.getAttribute('src');escolhe(i);som=true;cx.classList.add('som-on');v.muted=false;v.volume=1;v.loop=false;v.controls=true;if(outro)fonte(0);else try{v.currentTime=0}catch(e){}roda()}
+    function para(){if(!som)return;som=false;cx.classList.remove('som-on');v.controls=false;v.pause();v.muted=true}
+    v.addEventListener('error',function(){if(!v.getAttribute('src')||k>=MID.length-1)return;k++;fonte(som?0:L[n][1]);if(som||vendo)roda()});
+    v.addEventListener('ended',function(){if(!som)return;if(n<L.length-1)toca(n+1);else{if(document.fullscreenElement)document.exitFullscreen();para();escolhe(0);fonte(L[0][1]);amostra()}});
+    v.addEventListener('waiting',function(){cx.classList.add('espera')});['playing','pause','error'].forEach(function(e){v.addEventListener(e,function(){cx.classList.remove('espera')})});
+    $('leo-ver').onclick=function(){toca(n)};[].forEach.call(bs,function(b,i){b.onclick=function(){toca(i)}});
+    new IntersectionObserver(function(x){vendo=x[x.length-1].isIntersecting;if(vendo){if(!som)quieto(amostra)}else if(!document.fullscreenElement)v.pause()},{threshold:.35}).observe(v);
+    document.addEventListener('visibilitychange',function(){if(!som){if(document.hidden)v.pause();else amostra()}});
+    return{para:para}})();
+
   /* ---------- som: o clipe entra mudo na hora; o som abre em seguida se o navegador deixar, senão no primeiro toque ---------- */
   var musica=null,sp=null,ligado=false,esperando=false,quer=true,escolheu=false,rodou=false;
   try{quer=localStorage.getItem('jl-som')!=='0'}catch(e){}
@@ -56,7 +72,7 @@ carregarConteudo().then(function(C){
   function cala(){escolheu=true;esperando=false;if(musica&&musica.mute){musica.mute();if(!naTela)musica.pauseVideo()}mostra(false)}
   function guarda(v){try{localStorage.setItem('jl-som',v)}catch(e){}}
   $('som').onclick=function(){if(ligado){cala();guarda('0')}else{toca(false);guarda('1')}};
-  function primeiro(e){if(!esperando)return;if(e.target.closest&&e.target.closest('#som,[data-ouvir],#rolo button,a[target],a[href^="tel:"],a[href^="mailto:"]')){esperando=false;return}toca(false)}
+  function primeiro(e){if(!esperando)return;if(e.target.closest&&e.target.closest('#som,[data-ouvir],#rolo button,#noite,a[target],a[href^="tel:"],a[href^="mailto:"]')){esperando=false;return}toca(false)}
   ['pointerup','touchend','keydown'].forEach(function(t){addEventListener(t,primeiro,{passive:true})});
   function semLegenda(p){try{p.unloadModule('captions');p.setOption('captions','track',{})}catch(x){}}
   /* pergunta ao navegador, com um áudio vazio, se a página pode tocar som sem toque */
@@ -202,7 +218,7 @@ carregarConteudo().then(function(C){
 
   /* ---------- vídeos: cada um toca no próprio cartão; o player fica pronto antes do toque ---------- */
   var aberto=null;
-  function fechaVideo(){var t=aberto;if(!t)return;aberto=null;t.classList.remove('tocando','rodou');if(t.p){if(t.p.pauseVideo)t.p.pauseVideo()}else t.querySelector('.q').textContent='';if(FONE)larga(t)}
+  function fechaVideo(){leo.para();var t=aberto;if(!t)return;aberto=null;t.classList.remove('tocando','rodou');if(t.p){if(t.p.pauseVideo)t.p.pauseVideo()}else t.querySelector('.q').textContent='';if(FONE)larga(t)}
   function larga(t){t.p=null;t.ok=false;t.querySelector('.q').textContent=''}
   CLIPES.forEach(function(c){var li=document.createElement('li'),b=document.createElement('button'),im=new Image(),q=document.createElement('div'),n=document.createElement('p');
     b.type='button';b.setAttribute('aria-label','Assistir '+c[1]);im.alt='';im.loading='lazy';fila.push(function(){im.src='https://i.ytimg.com/vi/'+c[0]+'/maxresdefault.jpg'});
@@ -255,7 +271,7 @@ carregarConteudo().then(function(C){
     var a=document.createElement('span'),b=document.createElement('span');a.className=classe;b.textContent=w;b.style.setProperty('--i',k++);a.append(b);f.append(a)});n.replaceWith(f)})}
   if(!calmo){var chega=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){chega.unobserve(e.target);e.target.classList.add('veio')}})},{rootMargin:'0px 0px -9% 0px',threshold:.06});
     [].forEach.call(document.querySelectorAll('main h2'),function(h){palavras(h,'pl')});palavras(document.querySelector('.destaque blockquote'),'ac');
-    [].forEach.call(document.querySelectorAll('main h2,.faixa,.ficha,.rolo,.destaque p,.destaque blockquote,.destaque .bts,.reel,.painel,.dentro,.ig,.insta .bt,.assina'),function(e){e.classList.add('sai');chega.observe(e)});
+    [].forEach.call(document.querySelectorAll('main h2,.faixa,.ficha,.rolo,.destaque p,.destaque blockquote,.destaque .bts,.noite,.painel,.dentro,.ig,.insta .bt,.assina'),function(e){e.classList.add('sai');chega.observe(e)});
     /* chegou ao fim da página: nada fica escondido */
     new IntersectionObserver(function(x){if(x[0].isIntersecting)document.querySelector('.assina').classList.add('veio')}).observe(document.querySelector('.pe'))}
   /* fora da tela, as animações descansam */

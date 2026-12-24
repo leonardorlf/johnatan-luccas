@@ -97,7 +97,7 @@ h2{font-weight:450;font-size:clamp(2rem,3.6vw,3.5rem);line-height:1.05;letter-sp
 .destaque{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,7vw,120px);align-items:center;padding-block:var(--v)}.destaque h2{text-wrap:balance;margin-bottom:22px}.destaque p{max-width:46ch;opacity:.85}
 .destaque blockquote{margin:30px 0 34px;font-size:clamp(1.375rem,2.2vw,1.875rem);line-height:1.25;text-wrap:balance}.destaque cite{display:block;margin-top:10px;font-size:1rem;font-style:normal;opacity:.75}.destaque .bts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}.destaque .bts a:last-child{padding:12px 0;text-decoration:underline;text-underline-offset:4px}
 /* cabeçalho do Instagram (54px) mais o vídeo, sem os botões de baixo */
-.reel{width:100%;max-width:420px;justify-self:center;height:0;padding-bottom:calc(min(100%,420px)*1.25 + 50px)}.reel iframe{position:absolute;inset:0 auto auto 0;width:100%;height:calc(100% + 260px)}.ig iframe{width:100%;height:100%}.reel{box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.ig iframe{width:100%;height:100%}.reel{box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 
 /* contato */
 .linhas{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:auto;font-size:clamp(1.25rem,2vw,1.75rem);letter-spacing:-.01em}.linhas a:hover{color:#E3C5A6}.contato .dentro{gap:26px}
@@ -194,7 +194,7 @@ footer{padding-block:clamp(70px,9vw,140px) 30px;color:var(--mudo)}footer small{f
 .luzes i{position:absolute;top:-4%;left:62%;width:70vmax;height:115%;margin-left:-35vmax;transform-origin:50% 0;background:conic-gradient(from 173deg at 50% 0,transparent,rgba(238,205,170,.3) 6deg,rgba(238,205,170,.3) 8deg,transparent 14deg);animation:varre 9s ease-in-out infinite alternate}
 .luzes i:nth-child(2){left:86%;--de:26deg;--ate:-2deg;animation-duration:11s}.luzes i:nth-child(3){left:30%;--de:-24deg;--ate:4deg;animation-duration:13s;opacity:.6}@keyframes varre{from{transform:rotate(var(--de,-16deg))}to{transform:rotate(var(--ate,18deg))}}
 .destaque p,.destaque .bts,.insta .bt{transition:opacity .8s .2s,translate 1s .2s var(--ease)}.destaque p.sai:not(.veio),.destaque .bts.sai:not(.veio),.insta .bt.sai:not(.veio){opacity:0;translate:0 30px}
-.reel{transition:opacity .7s,transform 1.3s var(--ease)}.reel.sai:not(.veio){opacity:0;transform:perspective(1200px) rotateY(-32deg) translateX(60px) scale(.92)}.reel .fachada img{animation:respira 12s ease-in-out infinite alternate}
+.noite{transition:opacity .7s,transform 1.3s var(--ease)}.noite.sai:not(.veio){opacity:0;transform:perspective(1200px) rotateY(-32deg) translateX(60px) scale(.92)}
 .ig{transition:opacity .7s,transform 1.2s var(--ease)}.ig.sai:not(.veio){opacity:0;transform:perspective(1200px) rotateX(16deg) translateY(70px) scale(.94)}
 /* agenda e contato: o painel abre, a foto anda devagar e a placa de vidro entra do lado */
 .painel{transition:opacity .7s,transform 1.2s var(--ease)}.painel.sai:not(.veio){opacity:0;transform:translateY(70px) scale(.93)}
@@ -222,3 +222,10 @@ footer{padding-block:clamp(70px,9vw,140px) 30px;color:var(--mudo)}footer small{f
 @keyframes entra{from{translate:0 -26px}}@keyframes entra-cartao{from{translate:0 46px}}
 @media (max-width:760px){.pe{grid-template-columns:1fr auto;gap:4px 16px}.pe .redes{grid-row:1;grid-column:1/-1;justify-self:center}.pe small{grid-column:1/-1;justify-self:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.abertura{height:100svh}.bio{height:auto}}
+/* noite com o Leo */
+.noite{justify-self:center;width:min(100%,400px,calc((100svh - 220px)*.5625))}@media (max-width:760px) and (orientation:portrait){.noite{width:100%}}.noite .reel{aspect-ratio:9/16}
+.noite video{display:block;width:100%;height:100%;object-fit:cover}.som-on video{background:#000}
+.ver{position:absolute;inset:0;width:100%;color:#fff;transition:opacity .4s,visibility .4s}.ver::before{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.75))}.som-on .ver{opacity:0;visibility:hidden}
+.ver i{position:absolute;left:20px;bottom:20px;display:grid;place-items:center;width:60px;height:60px;padding-left:3px;border-radius:50%;transition:transform .4s var(--ease)}.ver:hover i{transform:scale(1.08)}.ver span{position:absolute;left:96px;bottom:36px;font-size:1.125rem;font-weight:450}
+.noite .reel::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;opacity:0;pointer-events:none}.som-on.espera .reel::after{opacity:1;animation:giro .9s linear infinite}@keyframes giro{to{transform:rotate(1turn)}}
+.outros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.outros button{overflow:hidden;border-radius:14px;aspect-ratio:4/3;opacity:.6;box-shadow:0 0 0 0 #fff;transition:opacity .3s,box-shadow .3s}.outros img{width:100%;height:100%;object-fit:cover;display:block}.outros button:hover,.outros [aria-pressed=true]{opacity:1}.outros [aria-pressed=true]{box-shadow:0 0 0 2px #fff}

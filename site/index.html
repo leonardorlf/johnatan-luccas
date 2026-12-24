@@ -20,9 +20,9 @@
 <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="dns-prefetch" href="https://www.youtube.com">
 <link rel="dns-prefetch" href="https://i.ytimg.com">
-<link rel="preload" href="conteudo.js?v=15" as="script"><link rel="preload" href="site.js?v=15" as="script">
+<link rel="preload" href="conteudo.js?v=16" as="script"><link rel="preload" href="site.js?v=16" as="script">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="estilo.css?v=15">
+<link rel="stylesheet" href="estilo.css?v=16">
 <script>document.documentElement.className='js'+(navigator.hardwareConcurrency>=8&&!(navigator.connection&&(navigator.connection.saveData||navigator.connection.downlink<8))?' forte':'')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Johnatan Luccas","jobTitle":"Cantor","homeLocation":"Curitiba, PR","sameAs":["https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy","https://www.youtube.com/@johnatanluccas7463","https://www.instagram.com/jlcantor_"]}</script>
 </head>
@@ -79,7 +79,9 @@ caixa.append(f)};montaClipe(clipeDaTela(v))})()</script></div>
   <p>Em dezembro de 2026, Leo apareceu de surpresa na Folks Curitiba durante a apresentação de Johnatan, subiu ao palco e cantou por cerca de 20 minutos.</p>
   <blockquote>“Foi suficiente pra realizar um sonho meu!”<cite>Johnatan Luccas, à Banda B</cite></blockquote>
   <div class="bts"><a class="bt" href="https://www.bandab.com.br/cultura/geral/leo-da-dupla-com-victor-vai-para-a-balada-apos-show-em-curitiba/" target="_blank" rel="noopener">Ler na Banda B</a><a href="https://www.instagram.com/reel/DhNsFFzv1gJ/" target="_blank" rel="noopener">Ver no Instagram</a></div></div>
-  <div class="reel" id="reel"><a class="fachada" href="https://www.instagram.com/reel/DhNsFFzv1gJ/" target="_blank" rel="noopener"><img src="fotos/palco-p.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async"><i class="vidro" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M5 2.5v15l12-7.5z" fill="currentColor"/></svg></i><span>Assistir ao vídeo da Banda B<small>Abre no Instagram</small></span></a><iframe data-src="https://www.instagram.com/reel/DhNsFFzv1gJ/embed/" title="Vídeo da Banda B: Leo canta com Johnatan Luccas" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe></div></section>
+  <div class="noite" id="noite"><div class="reel"><video id="leo" poster="fotos/leo-1.webp" width="720" height="1280" muted playsinline preload="none" aria-label="Leo e Johnatan Luccas cantando na Folks Curitiba"></video>
+    <button class="ver" id="leo-ver" type="button" aria-label="Assistir com som"><i class="vidro" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 20 20"><path d="M5 2.5v15l12-7.5z" fill="currentColor"/></svg></i><span>Assistir com som</span></button></div>
+    <div class="outros"><button type="button" data-leo="0" aria-label="Selfie no palco" aria-pressed="true"><img src="fotos/leo-1-p.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></button><button type="button" data-leo="1" aria-label="Os dois cantando" aria-pressed="false"><img src="fotos/leo-2-p.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></button><button type="button" data-leo="2" aria-label="No meio do público" aria-pressed="false"><img src="fotos/leo-3-p.webp" alt="" width="320" height="240" loading="lazy" decoding="async"></button></div></div></section>
 
 <section class="agenda wrap" id="agenda"><div class="painel"><picture><source media="(max-width:760px) and (orientation:portrait)" srcset="fotos/bar-m.webp"><img src="fotos/bar.webp" alt="" loading="lazy" decoding="async"></picture>
   <div class="dentro vidro" data-fosco="7"><h2>Agenda</h2><div id="sem"><p>Novas datas em breve</p><a class="bt" href="#contato">Contratar show</a></div><ul id="shows"></ul></div></div></section>
@@ -103,7 +105,7 @@ caixa.append(f)};montaClipe(clipeDaTela(v))})()</script></div>
   <div class="pe"><small>© 2026 Johnatan Luccas</small><div class="redes"><a href="https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy" target="_blank" rel="noopener" aria-label="Spotify"><svg aria-hidden="true"><use href="#spotify"/></svg></a><a href="https://www.youtube.com/@johnatanluccas7463" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#youtube"/></svg></a><a href="https://www.instagram.com/jlcantor_" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#instagram"/></svg></a></div></div></footer>
 
 <div class="barra" id="barra"><div class="tv" aria-hidden="true"><div id="tv"></div></div><img id="t-capa" class="t" alt="" width="48" height="48"><div class="t faixa-t"><p id="nome"></p><input id="t-tempo" type="range" min="0" max="1000" value="0" step="1" aria-label="Tempo da música"></div><button id="t-toca" class="t" type="button" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="i-pausa" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z"/><path class="i-toca" d="M5 2.6v14.8L17 10z"/></svg></button><button id="t-prox" class="t" type="button" aria-label="Próxima música"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3v14l9.5-7zM14 3h3v14h-3z"/></svg></button><div class="spot"><div id="spot"></div></div><button id="fecha" type="button" aria-label="Fechar o player"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l16 16M18 2 2 18"/></svg></button><a id="direto" href="https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy" target="_blank" rel="noopener" hidden></a></div>
-<script src="conteudo.js?v=15"></script>
-<script src="site.js?v=15"></script>
+<script src="conteudo.js?v=16"></script>
+<script src="site.js?v=16"></script>
 </body>
 </html>
