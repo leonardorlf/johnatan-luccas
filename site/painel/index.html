@@ -133,7 +133,9 @@ $('pub').onclick=function(){$('pub').disabled=true;$('volta').hidden=true;$('st'
 addEventListener('beforeunload',function(e){if(!$('pub').disabled)e.preventDefault()});
 var se=[].slice.call(document.querySelectorAll('main section'));se.forEach(function(s,i){var b=el('button',s.dataset.t);b.setAttribute('role','tab');b.setAttribute('aria-selected',!i);b.onclick=function(){se.forEach(function(x,k){x.hidden=k!==i;$('tabs').children[k].setAttribute('aria-selected',k===i)});scrollTo(0,0)};$('tabs').append(b)});
 function abrir(){buscarPublicado().then(function(x){C=JSON.parse(JSON.stringify(juntar(x)));$('fi').whatsapp.value=C.whatsapp;$('fi').historia.value=C.historia;ver();$('login').hidden=true;$('app').hidden=false})}
-function js(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)})}
+/* confere a impressão digital de cada arquivo do Google: se vier alterado, o navegador não executa */
+var SELO={app:'sEVIly94UBRLKWdkYoPpSG7GD/e79YHMrxVyZaOk712Ga7+EAw6w1EFi+xBzBdd+',auth:'EkqK+ezBWJuvO3hfrSx2iVqr3YQbhmnzn8kPhOpBZ+0GMVU5oGSgptwIu8D84HjE',firestore:'M481iNZJtbpypKgvlvZ+78Giq0BsewFLk5r2k+MOcGXlwKCc27DQRZ+WCV/zpmpC'};
+function js(u){return new Promise(function(ok,no){var s=document.createElement('script'),k=(u.match(/firebase-(\w+)-compat/)||[])[1];if(k){s.integrity='sha384-'+SELO[k];s.crossOrigin='anonymous'}s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)})}
 if(LOCAL){dominio('johnatan-luccas');$('st').textContent='Modo de teste: salva só neste navegador';abrir();return}
 $('login').hidden=false;
 configFirebase().then(function(c){if(c&&!/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){location.replace('https://'+c.projectId+'.web.app/painel/');return}if(!c){$('lmsg').textContent='O painel começa a funcionar quando o site for publicado no Firebase.';return}

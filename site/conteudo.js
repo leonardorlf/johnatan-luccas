@@ -24,7 +24,18 @@ var LOCAL = /^(localhost|127\.0\.0\.1|.*\.github\.io)$/.test(location.hostname);
 function configFirebase() {
   return fetch('/__/firebase/init.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
 }
-function juntar(x) { return Object.assign({}, CONTEUDO_PADRAO, x || {}); }
+/* confere cada campo: conteúdo estragado nunca derruba o site, volta ao padrão */
+function juntar(x) {
+  var P = CONTEUDO_PADRAO, o = Object.assign({}, P, x && typeof x === 'object' ? x : {}), id = /^[\w-]{11}$/;
+  function lista(k, bom) { o[k] = Array.isArray(o[k]) ? o[k].filter(bom) : P[k]; }
+  lista('musicas', function (m) { return Array.isArray(m) && m[0] && /^(track|album):[A-Za-z0-9]{22}$/.test(m[2]) && (!m[3] || /^https:\/\//.test(m[3])) && (!m[4] || id.test(m[4])); });
+  lista('clipes', function (c) { return Array.isArray(c) && id.test(c[0]); });
+  lista('shows', function (s) { return s && /^\d{4}-\d\d-\d\d$/.test(s.date); });
+  if (!id.test(o.abertura)) o.abertura = P.abertura;
+  o.whatsapp = String(o.whatsapp || '').replace(/\D/g, '');
+  ['email', 'historia'].forEach(function (k) { if (typeof o[k] !== 'string') o[k] = P[k]; });
+  return o;
+}
 function buscarPublicado() {
   if (LOCAL) { try { return Promise.resolve(JSON.parse(localStorage.getItem('jl-conteudo'))); } catch (e) { return Promise.resolve(null); } }
   return configFirebase().then(function (c) {
@@ -34,7 +45,13 @@ function buscarPublicado() {
       .then(function (d) { return d && JSON.parse(d.fields.json.stringValue); });
   }).catch(function () { return null; });
 }
-/* nunca deixa a página esperando mais de 2 segundos */
+/* quem já visitou abre na hora com a última versão guardada; a primeira visita espera no máximo 1,8 segundo */
 function carregarConteudo() {
-  return Promise.race([buscarPublicado(), new Promise(function (ok) { setTimeout(ok, 2000); })]).then(juntar);
+  var g = null;
+  if (!LOCAL) try { g = JSON.parse(localStorage.getItem('jl-guardado')); } catch (e) {}
+  var novo = buscarPublicado().then(function (x) {
+    if (x && !LOCAL) try { localStorage.setItem('jl-guardado', JSON.stringify(x)); } catch (e) {}
+    return x || g;
+  });
+  return Promise.race([novo, new Promise(function (ok) { setTimeout(function () { ok(g); }, g ? 600 : 1800); })]).then(juntar);
 }
