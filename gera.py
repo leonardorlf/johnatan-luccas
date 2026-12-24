@@ -21,9 +21,9 @@ dom=passos([
 ('Copie os códigos','No KingHost, toque no domínio e em Gerenciar DNS. Adicione cada código igual ao da tela.'),
 ('Confira','A opção 3 diz o que falta. Leva algumas horas, às vezes um dia.')])
 T=f'''<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Site do Johnatan Luccas</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Um presente para Johnatan</title>
 <meta name="claude:search" content="Página de entrega do site do cantor Johnatan Luccas. Reúne o link do site, o do painel, o passo a passo para publicar na conta dele, usar o painel e ligar o domínio, e um texto pronto para copiar e colar em uma IA. Visual preto e marrom com foto de palco. Guia, manual, handover.">
-<meta property="og:title" content="Site do Johnatan Luccas"><meta property="og:description" content="Seu site, seu painel e o passo a passo."><meta property="og:image" content="https://leonardorlf.github.io/johnatan-luccas/compartilhar.jpg?2"><link rel="icon" href="icone.svg?2" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta property="og:title" content="Um presente para você, Johnatan"><meta property="og:description" content="Clique para abrir."><meta property="og:image" content="https://leonardorlf.github.io/johnatan-luccas/presente.jpg"><link rel="icon" href="icone.svg?2" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap">
 <style>
 :root{{color-scheme:dark;--bg:#000;--m:#2a160d;--c:#efe6df;--t:#c9b8ab}}
@@ -37,6 +37,7 @@ section,header .in,footer{{padding:clamp(44px,7vw,92px) max(5vw,20px)}}.in{{max-
 .b.v{{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}}:focus-visible{{outline:3px solid #d99a6c;outline-offset:3px}}
 code{{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}}.p{{color:var(--t);max-width:62ch}}
 </style></head><body>
+@@PRESENTE@@
 <style>
 header{{position:relative;min-height:min(86svh,820px);display:grid;align-items:end;background:#000 url(palco.webp) 62% 0/cover}}
 header::before{{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.72) 62%,#000)}}
@@ -68,4 +69,4 @@ try{{await navigator.clipboard.writeText(e.textContent);b.textContent='Copiado'}
 setTimeout(()=>b.textContent=t,3500)}}}})
 }}</script><style>/* TV e navegador antigo */@supports not (width:min(1px,2px)){{html{{font-size:1.25vw}}body{{font-size:1.25vw}}.in{{max-width:none}}section,header .in,footer{{padding:5vw 8vw!important}}header{{min-height:92vh;display:flex;align-items:flex-end}}header::before{{top:0;right:0;bottom:0;left:0}}h1 img{{width:46vw!important;height:6.2vw!important}}h2{{font-size:2.8vw;margin-bottom:1.2vw}}h3,li b{{display:block;font-size:1.5vw!important}}header p{{font-size:1.5vw!important;margin:1.4vw 0}}.b,button{{display:inline-block;height:3.4vw;line-height:3.4vw;min-height:0;padding:0 1.8vw;font-size:1.2vw;margin:0 .8vw .8vw 0}}.p{{max-width:62vw;margin-bottom:1vw}}li{{padding:1.4vw 0 1.4vw 4vw}}.pn .q div{{margin-top:1.8vw}}pre{{max-height:60vh;font-size:1.1vw;margin-top:1vw}}code{{font-size:1.1vw}}}}
 @media (max-width:760px){{@supports not (width:min(1px,2px)){{html,body{{font-size:17px}}h1 img{{width:86vw!important;height:11.6vw!important}}h2{{font-size:30px}}h3,li b,header p{{font-size:19px!important}}.b,button{{height:50px;line-height:50px;padding:0 24px;font-size:17px;margin:0 10px 10px 0}}.p{{max-width:none}}li{{padding:18px 0 18px 50px}}pre,code{{font-size:15px}}}}}}</style></body></html>'''
-open('index.html','w').write(T)
+open('index.html','w').write(T.replace('@@PRESENTE@@',open('presente.html').read()))

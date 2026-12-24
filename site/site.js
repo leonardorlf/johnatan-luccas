@@ -294,6 +294,35 @@ carregarConteudo().then(function(C){
   function vai(el){scrollTo({top:el.getBoundingClientRect().top+scrollY-(/agenda|contato/.test(el.id)?92:0),behavior:calmo?'auto':'smooth'})}
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();menu(false);vai(t);history.replaceState(null,'',a.getAttribute('href'))}});
 
+  /* ---------- identificador de aparelho: confere o próprio resultado ----------
+     Se a página desenhada não bater com o esperado (menu caído ou tela correndo para o lado), passa para o estilo compatível na hora. */
+  function confere(){if(ANTIGO||raiz.classList.contains('antigo'))return;var n=document.querySelector('.nav').getBoundingClientRect(),m=marca.getBoundingClientRect(),ruim=innerWidth>1200&&(n.width===0||n.top>m.bottom)||getComputedStyle(document.querySelector('.topo')).position!=='fixed';
+    if(ruim){raiz.classList.add('antigo','leve');trocaEstilo();setTimeout(function(){medidas();arruma();pede()},900)}}
+  if(document.readyState==='complete')setTimeout(confere,300);else addEventListener('load',function(){setTimeout(confere,300)});
+  /* entrada: contorno de foco só para quem usa controle remoto ou teclado */
+  addEventListener('keydown',function(e){if(/^(Arrow|Tab|Enter)/.test(e.key||'')||e.keyCode>=37&&e.keyCode<=40||e.keyCode===9)raiz.classList.add('controle')},true);
+  ['mousedown','touchstart','mousemove'].forEach(function(t){addEventListener(t,function(e){if(t!=='mousemove'||Math.abs(e.movementX||0)+Math.abs(e.movementY||0)>2)raiz.classList.remove('controle')},{passive:true})});
+  /* controle remoto: as setas levam ao botão mais próximo naquela direção e a página acompanha */
+  if(TV)addEventListener('keydown',function(e){var K=e.keyCode||{ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40}[e.key];if(!(K>=37&&K<=40)||e.altKey||e.ctrlKey)return;
+    var a=document.activeElement,topo=$('topo'),dx=K===37?-1:K===39?1:0,dy=K===38?-1:K===40?1:0,H=innerHeight,r=a&&a!==document.body?a.getBoundingClientRect():null;
+    if(a&&a.type==='range'&&dx||a&&a.id==='leo'&&a.controls)return;
+    if(r&&!topo.contains(a)&&(r.bottom<-H||r.top>2*H))r=null;
+    var noTopo=r&&topo.contains(a),x=r?r.left+r.width/2:innerWidth/2,y=r?r.top+r.height/2:dy>0?0:H/2,melhor=null,menor=1e9;
+    if(noTopo&&dy>0){y=0;x=innerWidth/2}
+    [].forEach.call(document.querySelectorAll('a[href],button'),function(b){if(b===a)return;var t=topo.contains(b),v=b.getBoundingClientRect(),c=getComputedStyle(b);if(!v.width||!v.height||c.visibility==='hidden'||c.pointerEvents==='none'||b.closest('.menu'))return;
+      if(t&&!(noTopo&&dx)&&!(dy<0&&scrollY<H*.6&&!noTopo))return;if(noTopo&&dx&&!t)return;
+      var lista=b.closest('.faixa,.rolo');if(!lista&&!t&&(v.right<0||v.left>innerWidth))return;
+      var X=v.left+v.width/2-x,Y=v.top+v.height/2-y,f=dx?X*dx:Y*dy,l=Math.abs(dx?Y:X);if(f<4||dx&&l>Math.max(v.height,r?r.height:0)*.75||dy&&f>H*1.6)return;
+      if(r&&dy&&lista&&lista===a.closest('.faixa,.rolo'))return;
+      var d=f+l*(dx?3:.45)+(lista&&dy&&!b.closest('.meio')&&lista===faixa?H:0);if(d<menor){menor=d;melhor=b}});
+    if(!melhor)return;e.preventDefault();var y0=scrollY;melhor.focus();var li=melhor.closest('li'),ul=melhor.closest('.faixa,.rolo');if(li&&ul)centro(ul,li,true);
+    if(topo.contains(melhor)){if(dy<0)desliza(0);return}if(ab.contains(melhor)){desliza(0,y0);return}var v=melhor.closest('.noite,.painel,.tela')||melhor;v=v.getBoundingClientRect();desliza(scrollY+v.top+v.height/2-H*.54,y0)});
+  function desliza(y,de){clearInterval(desliza.t);var a=de===undefined?scrollY:de,n=0;y=Math.max(0,y);window.scrollTo(0,a);desliza.t=setInterval(function(){n++;var k=1-Math.pow(1-n/16,3);window.scrollTo(0,a+(y-a)*k);if(n>=16)clearInterval(desliza.t)},20)}
+  /* ?aparelho no fim do endereço: mostra o que foi reconhecido, para conferir em qualquer aparelho */
+  if(/[?&]aparelho\b/.test(location.search)){var A=APARELHO,U=navigator.userAgent,ver=(U.match(/(Chrome|CriOS|Firefox|FxiOS|Version)\/(\d+)/)||[]),cx=document.createElement('div');cx.className='ficha-ap';
+    [['Aparelho',{tv:'Televisão',celular:'Celular',tablet:'Tablet',computador:TV?'Televisão ou computador antigo':'Computador'}[A.tipo]],['Reconhecido por',A.como],['Navegador',(ver[1]==='Version'?'Safari':ver[1]||'outro')+' '+(ver[2]||'')],['Tela',screen.width+' x '+screen.height+', área '+innerWidth+' x '+innerHeight],['Estilo',ANTIGO?'compatível':'completo'],['Falta no navegador',A.falta.join(', ')||'nada'],['Efeitos',raiz.classList.contains('leve')?'leves':'todos'],['Vídeo da abertura',PROPRIO?fita().split('/').pop().split('?')[0]:'YouTube'],['Controle',TV?'setas do controle remoto':A.toque?'toque':'mouse e teclado']].forEach(function(l){var p=document.createElement('p'),b=document.createElement('b');b.textContent=l[0];p.append(b,l[1]);cx.append(p)});
+    var id=document.createElement('small');id.textContent=U;var x=document.createElement('button');x.type='button';x.className='bt';x.textContent='Fechar';x.onclick=function(){cx.remove()};cx.append(id,x);document.body.append(cx)}
+
   /* ---------- vidro líquido: a borda desvia a imagem de trás, como lente ----------
      Só Chrome, Edge, Brave e afins aceitam o desvio; nos outros fica o vidro fosco do CSS. */
   var lente=0,NS='http://www.w3.org/2000/svg';

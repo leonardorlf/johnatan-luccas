@@ -14,21 +14,31 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico?v=19" sizes="32x32">
-<link rel="icon" href="icone.svg?v=19" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icone.png?v=19">
+<link rel="icon" href="favicon.ico?v=20" sizes="32x32">
+<link rel="icon" href="icone.svg?v=20" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.png?v=20">
 <link rel="preconnect" href="https://leonardorlf.github.io">
 <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="dns-prefetch" href="https://www.youtube.com">
 <link rel="dns-prefetch" href="https://i.ytimg.com">
-<link rel="preload" href="conteudo.js?v=19" as="script"><link rel="preload" href="site.js?v=19" as="script">
+<link rel="preload" href="conteudo.js?v=20" as="script"><link rel="preload" href="site.js?v=20" as="script">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" id="css" href="estilo.css?v=19">
+<link rel="stylesheet" id="css" href="estilo.css?v=20">
 <script>
-/* toda televisão e todo navegador antigo recebem um estilo próprio (estilo-antigo.css); o resto da página é o mesmo */
-(function(){var C=window.CSS&&CSS.supports,ok=C&&CSS.supports('inset','0')&&CSS.supports('width','min(1px,2px)')&&CSS.supports('aspect-ratio','1')&&CSS.supports('gap','1px')&&window.IntersectionObserver&&Element.prototype.scrollTo,
-tela=/SMART-TV|SmartTV|Smart TV|Tizen|Web0S|webOS|NetCast|BRAVIA|Vewd|OPR TV|HbbTV|GoogleTV|Android TV|AFT[A-Z]|CrKey|PlayStation|Xbox|NintendoBrowser|TV Safari|Hisense|VIDAA|Roku/i.test(navigator.userAgent);
-window.CLASSES=ok&&!tela?'':' antigo leve'+(tela?' telao':'');if(CLASSES){var l=document.getElementById('css');l.href=l.href.replace('estilo.css','estilo-antigo.css')}})();
+/* identificador de aparelho: decide antes de a página aparecer. Junta quatro pistas, nome do navegador, toque, tela e o que o
+   navegador sabe fazer, porque só o nome engana (TV se passa por computador, iPad se passa por Mac).
+   TV e navegador antigo usam estilo-antigo.css; o resto usa estilo.css. ?tv, ?celular ou ?computador forçam; ?aparelho mostra o resultado. */
+(function(){var N=navigator,U=N.userAgent,q=location.search,T=N.maxTouchPoints||('ontouchstart' in window?1:0),mm=function(x){try{return matchMedia(x).matches}catch(e){return false}},
+C=window.CSS&&CSS.supports,s=function(p,v){return !!C&&CSS.supports(p,v)},
+falta=[['colunas',s('display','grid')],['medidas flexíveis',s('width','min(1px,2px)')&&s('inset','0')],['espaçamento',s('gap','1px')&&s('aspect-ratio','1')],['observador de tela',!!window.IntersectionObserver&&!!Element.prototype.scrollTo]].filter(function(x){return !x[1]}).map(function(x){return x[0]}),
+android=/Android/i.test(U),nome=/SMART-?TV|Smart TV|Tizen(?!.*Mobile)|Web0S|webOS|NetCast|BRAVIA|Vewd|OPR TV|HbbTV|GoogleTV|Google TV|Android TV|AFT[A-Z]|CrKey|MiBOX|MiTV|SHIELD|PlayStation|Xbox|Nintendo|TV Safari|Hisense|VIDAA|Roku|Viera|InettvBrowser|DTV|Large Screen/i.test(U),
+deitada=screen.width>=screen.height,mudo=!T&&deitada&&(android||/Linux (arm|aarch64)/i.test((N.platform||'')+U)&&!/CrOS/.test(U)),
+tv=nome||mudo,ipad=/iPad/.test(U)||/Macintosh/.test(U)&&T>1,cel=/iPhone|iPod|Windows Phone/.test(U)||android&&/Mobile/.test(U),tab=!cel&&(ipad||android&&T>0||/Tablet/.test(U)),
+tipo=/[?&]tv\b/.test(q)?'tv':/[?&]celular\b/.test(q)?'celular':/[?&]computador\b/.test(q)?'computador':tv?'tv':cel?'celular':tab?'tablet':mm('(hover:none) and (pointer:coarse)')?(Math.min(screen.width,screen.height)<600?'celular':'tablet'):'computador',
+rede=N.connection||{},fraco=N.deviceMemory<=3||N.hardwareConcurrency<=2,antigo=falta.length>0||tipo==='tv';
+window.APARELHO={tipo:tipo,como:/[?&](tv|celular|computador)\b/.test(q)?'escolhido no endereço':nome?'nome do navegador':mudo?'sem toque e com chip de TV':'toque, tela e navegador',falta:falta,antigo:antigo,fraco:!!fraco,toque:T,rede:rede};
+window.CLASSES=' ap-'+tipo+(antigo?' antigo leve':fraco&&tipo!=='computador'?' leve':'')+(tipo==='tv'?' telao':'');
+window.trocaEstilo=function(){var l=document.getElementById('css');if(l.href.indexOf('antigo')<0)l.href=l.href.replace('estilo.css','estilo-antigo.css')};if(antigo)trocaEstilo()})();
 document.documentElement.className='js'+CLASSES+(navigator.hardwareConcurrency>=8&&!(navigator.connection&&(navigator.connection.saveData||navigator.connection.downlink<8))?' forte':'')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Johnatan Luccas","jobTitle":"Cantor","homeLocation":"Curitiba, PR","sameAs":["https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy","https://www.youtube.com/@johnatanluccas7463","https://www.instagram.com/jlcantor_","https://www.facebook.com/JohnatanLuccas"]}</script>
 </head>
@@ -50,7 +60,7 @@ document.documentElement.className='js'+CLASSES+(navigator.hardwareConcurrency>=
     <div class="vid"><script>
 /* o clipe começa a baixar junto com a página, sem esperar nenhum outro arquivo */
 (function(){var R=document.documentElement,caixa=document.currentScript.parentNode,v='dDpAcXFo8-4';try{v=localStorage.getItem('jl-abre')||v}catch(e){}
-if(matchMedia('(hover:none) and (pointer:coarse),(max-width:760px)').matches&&!R.classList.contains('telao')&&!(R.classList.contains('antigo')&&innerWidth>900&&innerWidth>innerHeight))R.classList.add('fone');
+if((/^(celular|tablet)$/.test(APARELHO.tipo)||matchMedia('(hover:none) and (pointer:coarse),(max-width:760px)').matches)&&!R.classList.contains('telao')&&!(R.classList.contains('antigo')&&innerWidth>900&&innerWidth>innerHeight))R.classList.add('fone');
 /* TV: muitas só tocam uma mídia por vez, então o clipe vai com o som dentro do próprio vídeo */
 window.TELAO=!R.classList.contains('fone')&&(R.classList.contains('telao')||R.classList.contains('antigo'));
 /* Saidinha toca de arquivo próprio: abre na hora e sempre nítido. O vídeo vem primeiro do GitHub, para não gastar o limite diário do Firebase;
@@ -113,8 +123,8 @@ caixa.append(f)};montaClipe(clipeDaTela(v))})()</script></div>
   <div class="pe"><small>© 2026 Johnatan Luccas</small><div class="redes"><a href="https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy" target="_blank" rel="noopener" aria-label="Spotify"><svg aria-hidden="true"><use href="#spotify"/></svg></a><a href="https://www.youtube.com/@johnatanluccas7463" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#youtube"/></svg></a><a href="https://www.instagram.com/jlcantor_" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#instagram"/></svg></a><a href="https://www.facebook.com/JohnatanLuccas" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#facebook"/></svg></a></div></div></footer>
 
 <div class="barra" id="barra"><div class="tv" aria-hidden="true"><div id="tv"></div></div><img id="t-capa" class="t" alt="" width="48" height="48"><div class="t faixa-t"><p id="nome"></p><input id="t-tempo" type="range" min="0" max="1000" value="0" step="1" aria-label="Tempo da música"></div><button id="t-toca" class="t" type="button" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="i-pausa" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z"/><path class="i-toca" d="M5 2.6v14.8L17 10z"/></svg></button><button id="t-prox" class="t" type="button" aria-label="Próxima música"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3v14l9.5-7zM14 3h3v14h-3z"/></svg></button><div class="spot"><div id="spot"></div></div><button id="fecha" type="button" aria-label="Fechar o player"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l16 16M18 2 2 18"/></svg></button><a id="direto" href="https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy" target="_blank" rel="noopener" hidden></a></div>
-<script src="antigo.js?v=19"></script>
-<script src="conteudo.js?v=19"></script>
-<script src="site.js?v=19"></script>
+<script src="antigo.js?v=20"></script>
+<script src="conteudo.js?v=20"></script>
+<script src="site.js?v=20"></script>
 </body>
 </html>
