@@ -195,7 +195,7 @@ footer{padding-block:clamp(70px,9vw,140px) 30px;color:var(--mudo)}footer small{f
 .luzes i:nth-child(2){left:86%;--de:26deg;--ate:-2deg;animation-duration:11s}.luzes i:nth-child(3){left:30%;--de:-24deg;--ate:4deg;animation-duration:13s;opacity:.6}@keyframes varre{from{transform:rotate(var(--de,-16deg))}to{transform:rotate(var(--ate,18deg))}}
 .destaque p,.destaque .bts,.insta .bt{transition:opacity .8s .2s,translate 1s .2s var(--ease)}.destaque p.sai:not(.veio),.destaque .bts.sai:not(.veio),.insta .bt.sai:not(.veio){opacity:0;translate:0 30px}
 .noite{transition:opacity .7s,transform 1.3s var(--ease)}.noite.sai:not(.veio){opacity:0;transform:perspective(1200px) rotateY(-32deg) translateX(60px) scale(.92)}
-.ig{transition:opacity .7s,transform 1.2s var(--ease)}.ig.sai:not(.veio){opacity:0;transform:perspective(1200px) rotateX(16deg) translateY(70px) scale(.94)}
+.grade img{transition:opacity .7s,scale 1s var(--ease)}.ig.sai:not(.veio) .grade img{opacity:0;scale:.82}.grade img:nth-child(2){transition-delay:0.08s}.grade img:nth-child(3){transition-delay:0.16s}.grade img:nth-child(4){transition-delay:0.1s}.grade img:nth-child(5){transition-delay:0.18s}.grade img:nth-child(6){transition-delay:0.26s}
 /* agenda e contato: o painel abre, a foto anda devagar e a placa de vidro entra do lado */
 .painel{transition:opacity .7s,transform 1.2s var(--ease)}.painel.sai:not(.veio){opacity:0;transform:translateY(70px) scale(.93)}
 .painel>picture img{animation:passeia 16s ease-in-out infinite alternate;transform-origin:50% 0}@keyframes passeia{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-1.6%)}}
@@ -214,7 +214,7 @@ footer{padding-block:clamp(70px,9vw,140px) 30px;color:var(--mudo)}footer small{f
 @media (max-width:760px) and (orientation:portrait){.painel>picture img{-webkit-mask:none;mask:none}.painel::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 68vw,var(--cacau) 101vw)}.agenda .painel>picture img,.contato .painel>picture img,.fixo>picture img{object-position:50% 0}
   /* menos luz e camadas menores: memória do celular */
   .luzes i{left:78%;width:86vw;margin-left:-43vw;height:min(100%,640px)}.luzes i:nth-child(2){left:18%}.luzes i:nth-child(3){display:none}.luzes{-webkit-mask:none;mask:none}.luzes i{background:linear-gradient(transparent 55%,#000),conic-gradient(from 173deg at 50% 0,transparent,rgba(238,205,170,.3) 6deg,rgba(238,205,170,.3) 8deg,transparent 14deg);mix-blend-mode:screen}}
-.ig .fachada img{object-position:76% 20%}.fachada small{display:block;margin-top:4px;font-size:1rem;font-weight:350;opacity:.8}
+.fachada small{display:block;margin-top:4px;font-size:1rem;font-weight:350;opacity:.8}
 /* passada a abertura, o topo escurece para o texto não se misturar com a logo */
 .topo::after{content:"";position:absolute;inset:0 0 -22px;z-index:-1;background:linear-gradient(#000 72%,transparent);opacity:0;transition:opacity .35s;pointer-events:none}.fora .topo::after{opacity:1}
 /* entrada: logo, menu e cartão chegam enquanto o clipe carrega */
@@ -234,3 +234,6 @@ footer{padding-block:clamp(70px,9vw,140px) 30px;color:var(--mudo)}footer small{f
 @media (orientation:landscape) and (max-height:500px){.noite{--h:min(100svh - 40px,60vw)}.ver span{display:none}}
 /* clipe rodando sem som: o botão respira três vezes, sem texto nem aviso */
 .som{position:relative}.rodando .som:not(.on)::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0;animation:onda 2.2s ease-out 1s 3}
+/* Instagram: grade como a do perfil */
+.grade{position:absolute;inset:0;display:grid;grid-template:repeat(2,minmax(0,1fr)) / repeat(3,minmax(0,1fr));gap:6px;background:#000}.grade img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:10px}.pronto .grade{visibility:hidden;transition:visibility 0s .5s}
+@media (max-width:760px) and (orientation:portrait){.insta{gap:22px}.insta>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:16px}.insta h2{margin:0}.insta .bt span{display:none}.ig{height:auto;border-radius:22px}.grade{position:static;grid-template-rows:none;gap:5px}.grade img{height:auto;aspect-ratio:4/5}}
