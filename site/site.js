@@ -1,7 +1,7 @@
 carregarConteudo().then(function(C){
   var $=function(s){return document.getElementById(s)}, raiz=document.documentElement;
   var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MUSICAS=C.musicas, CLIPES=C.clipes, ABRE=clipeDaTela(C.abertura), PROPRIO=temFita(ABRE), FONE=raiz.classList.contains('fone'), ZAP=C.whatsapp;
+  var MUSICAS=C.musicas, CLIPES=C.clipes, ABRE=clipeDaTela(C.abertura), PROPRIO=temFita(ABRE), FONE=raiz.classList.contains('fone'), TV=!!window.TELAO, ANTIGO=raiz.classList.contains('antigo'), ZAP=C.whatsapp;
   /* capas originais em alta, guardadas no site; música nova usa a do Spotify */
   function capa(u,tam){var h=(u||'').slice(-24);return /^(8c0ab0c45294edc2c688de8b|f57cc99a0eb06b9e30add60c|b4cd8262a41cb12b9558e213|23c98ab4b2494962ba342449|380c0ad91aedc05ef71d9107|6e43b50c1a15aed08c4bca89)$/.test(h)?'fotos/capas/'+h+(tam||'')+'.webp':u}
 
@@ -28,11 +28,13 @@ carregarConteudo().then(function(C){
     function fonte(t){v.src=MID[k]+'leo-'+L[n][0]+'.mp4'+(t?'#t='+t:'')}
     function roda(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
     function escolhe(i){n=i;v.poster='fotos/leo-'+L[i][0]+'.webp';[].forEach.call(bs,function(b,j){b.setAttribute('aria-pressed',j===i)})}
-    function amostra(){if(som||!vendo||calmo||document.hidden||(navigator.connection||{}).saveData)return;v.muted=true;v.loop=true;if(!v.getAttribute('src'))fonte(L[n][1]);roda()}
-    function toca(i){cala();paraMusica(true);if(FONE){if(tv)largaTV();esfria()}fechaVideo();var outro=i!==n||!v.getAttribute('src');escolhe(i);som=true;cx.classList.add('som-on');v.muted=false;v.volume=1;v.loop=false;v.controls=true;if(outro)fonte(0);else try{v.currentTime=0}catch(e){}roda()}
+    function amostra(){if(som||!vendo||calmo||TV||document.hidden||(navigator.connection||{}).saveData)return;v.muted=true;v.loop=true;if(!v.getAttribute('src'))fonte(L[n][1]);roda()}
+    function toca(i){cala();if(TV&&musica)musica.pauseVideo();paraMusica(true);if(FONE){if(tv)largaTV();esfria()}fechaVideo();var outro=i!==n||!v.getAttribute('src');escolhe(i);som=true;cx.classList.add('som-on');v.muted=false;v.volume=1;v.loop=false;v.controls=true;if(outro)fonte(0);else try{v.currentTime=0}catch(e){}v.defaultMuted=false;v.muted=false;roda()}
     function para(){if(!som)return;som=false;cx.classList.remove('som-on');v.controls=false;v.pause();v.muted=true}
     v.addEventListener('error',function(){if(!v.getAttribute('src')||k>=MID.length-1)return;k++;fonte(som?0:L[n][1]);if(som||vendo)roda()});
     v.addEventListener('ended',function(){if(!som)return;if(n<L.length-1)toca(n+1);else{if(document.fullscreenElement)document.exitFullscreen();para();escolhe(0);fonte(L[0][1]);amostra()}});
+    /* navegador antigo volta para mudo ao trocar de vídeo */
+    ['loadedmetadata','playing'].forEach(function(e){v.addEventListener(e,function(){if(som&&v.muted&&!v._mexeu)v.muted=false})});v.addEventListener('volumechange',function(){if(som&&v.muted&&!v.paused&&v.currentTime>1)v._mexeu=true});
     v.addEventListener('waiting',function(){cx.classList.add('espera')});['playing','pause','error'].forEach(function(e){v.addEventListener(e,function(){cx.classList.remove('espera')})});
     $('leo-ver').onclick=function(){toca(n)};[].forEach.call(bs,function(b,i){b.onclick=function(){toca(i)}});
     new IntersectionObserver(function(x){vendo=x[x.length-1].isIntersecting;if(vendo){if(!som)quieto(amostra)}else if(!document.fullscreenElement)v.pause()},{threshold:.35}).observe(v);
@@ -50,8 +52,8 @@ carregarConteudo().then(function(C){
     getPlayerState:function(){return el.ended?0:el.paused?2:el.readyState<3?3:1},playVideo:function(){var r=el.play();if(r&&r.catch)r.catch(function(){})},pauseVideo:function(){el.pause()},
     seekTo:function(t){try{el.currentTime=t}catch(e){}},getCurrentTime:function(){return el.currentTime||0},getDuration:function(){return isFinite(el.duration)?el.duration:0},getPlaybackQuality:function(){return 'hd1080'},
     /* o som do clipe é a música inteira, começando no mesmo ponto do vídeo; depois ela segue até o fim */
-    unMute:function(){if(!som)return;if(som.paused){som.currentTime=som.volta?som.currentTime:TRECHO+el.currentTime;som.volta=true;var r=som.play();if(r&&r.catch)r.catch(function(e){som.volta=false;if(e&&e.name==='NotAllowedError'&&musica===p){mostra(false);esperando=vontade}})}},
-    mute:function(){if(som)som.pause()},isMuted:function(){return !som||som.paused},setVolume:function(){},loadVideoById:function(){}};
+    unMute:function(){if(TV&&el.tagName==='VIDEO'){el.muted=false;el.volume=1;return}if(!som)return;if(som.paused){som.currentTime=som.volta?som.currentTime:TRECHO+el.currentTime;som.volta=true;var r=som.play();if(r&&r.catch)r.catch(function(e){som.volta=false;if(e&&e.name==='NotAllowedError'&&musica===p){mostra(false);esperando=vontade}})}},
+    mute:function(){if(TV&&el.tagName==='VIDEO')el.muted=true;if(som)som.pause()},isMuted:function(){return TV&&el.tagName==='VIDEO'?el.muted:!som||som.paused},setVolume:function(){},loadVideoById:function(){}};
     var manda=function(n){return function(){ev.onStateChange({data:n,target:p})}};
     el.addEventListener('playing',manda(1));el.addEventListener('pause',manda(2));el.addEventListener('ended',manda(0));el.addEventListener('error',function(){ev.onError(p)});return p}
   /* imagem acompanha o som enquanto o trecho não acaba */
@@ -88,13 +90,13 @@ carregarConteudo().then(function(C){
   /* celular: um player do YouTube de cada vez, porque dois ou três juntos estouram a memória do navegador */
   function desmonta(){if(PROPRIO)return;if(!musica&&!$('yt-abre'))return;clearTimeout(cobrindo);raiz.classList.remove('rodando','pano');musica=null;rodou=false;esperando=false;if(ligado)mostra(false);var f=$('yt-abre');if(f)f.remove();setTimeout(preparaTV,0)}
   function remonta(){if(PROPRIO){if(naTela&&musica)musica.playVideo();return}if($('yt-abre')||tvPedida||pedida||aberto)return;if(tv)largaTV();montaClipe(ABRE);if(window.YT&&YT.Player)clipe()}
-  function fitaPropria(){var d=$('yt-abre'),som=musicaPropria(SOM['Cti-l7P3nH8']);som.preload='metadata';som.loop=true;
-    som.addEventListener('pause',function(){if(ligado&&musica&&musica.proprio)mostra(false)});
+  function fitaPropria(){var d=$('yt-abre'),som=TV?null:musicaPropria(SOM['Cti-l7P3nH8']);if(som){som.preload='metadata';som.loop=true}
+    if(som)som.addEventListener('pause',function(){if(ligado&&musica&&musica.proprio)mostra(false)});
     var eu=musica=aparelho(d,{onStateChange:function(e){if(eu===musica&&e.data===1)entrou(eu)},onError:falha},som);
     function falha(){if(eu!==musica)return;if(MIDIA.length>1){MIDIA.shift();d.src=fita();musica.playVideo();return}
-      MIDIA=[];d.remove();som.pause();PROPRIO=false;musica=null;rodou=false;raiz.classList.remove('rodando');ABRE=clipeDaTela(C.abertura);montaClipe(ABRE);if(window.YT&&YT.Player)clipe();else window.onYouTubeIframeAPIReady=clipe;pedeYT()}
+      MIDIA=[];d.remove();if(som)som.pause();PROPRIO=false;musica=null;rodou=false;raiz.classList.remove('rodando');ABRE=clipeDaTela(C.abertura);montaClipe(ABRE);if(window.YT&&YT.Player)clipe();else window.onYouTubeIframeAPIReady=clipe;pedeYT()}
     /* girou o celular: troca pelo corte certo, no mesmo segundo */
-    matchMedia('(max-aspect-ratio:1/1)').addEventListener('change',function(){if(!PROPRIO)return;var t=d.currentTime;d.src=fita();d.currentTime=t;musica.playVideo()});
+    var gir=matchMedia('(max-aspect-ratio:1/1)');if(gir.addEventListener&&!TV)gir.addEventListener('change',function(){if(!PROPRIO)return;var t=d.currentTime;d.src=fita();d.currentTime=t;musica.playVideo()});
     /* internet caiu de ritmo: troca o Full HD pela versão leve no mesmo segundo */
     setTimeout(function(){if(PROPRIO&&!rodou&&!fitaLeve&&d.readyState<3&&!(d.buffered.length&&d.buffered.end(0)>1.5)){fitaLeve=true;var n=fita();if(d.src.indexOf(n)<0){d.src=n;musica.playVideo()}}},3500);
     var preso=0;d.addEventListener('waiting',function(){clearTimeout(preso);preso=setTimeout(function(){if(!PROPRIO||fitaLeve||d.readyState>2)return;fitaLeve=true;var n=fita();if(d.src.indexOf(n)>=0)return;var t=d.currentTime;d.src=n;d.currentTime=t;musica.playVideo()},2500)});
@@ -139,7 +141,7 @@ carregarConteudo().then(function(C){
     var perto=function(el,m,f){new IntersectionObserver(function(x,o){if(x[0].isIntersecting){o.disconnect();quieto(f)}},{rootMargin:m}).observe(el)};
     if(!FONE&&MUSICAS.length)perto($('musicas'),'200px',function(){if(MUSICAS.some(audio)&&window.YT&&YT.Player)criaTV(audio(MUSICAS[0])||audio(MUSICAS.filter(audio)[0]),false)});
     if(!FONE&&CLIPES.length)perto($('videos'),'300px',function(){var t=$('rolo').querySelector('.tela');if(t&&t.prepara)t.prepara()});
-    if(!FONE)[].forEach.call(document.querySelectorAll('iframe[data-src]'),function(f){perto(f.parentNode,'1400px',function(){vez=vez.then(function(){return new Promise(function(ok){quieto(function(){instagram(f,ok)},1e9)})})})})}
+    if(!FONE&&!TV)[].forEach.call(document.querySelectorAll('iframe[data-src]'),function(f){perto(f.parentNode,'1400px',function(){vez=vez.then(function(){return new Promise(function(ok){quieto(function(){instagram(f,ok)},1e9)})})})})}
   /* Instagram: a foto com o link já está na tela; as publicações entram por cima só quando ele avisa que abriu de verdade */
   var vez=Promise.resolve(); // um de cada vez, e só com a página parada
   function instagram(f,ok){f.src=f.dataset.src;setTimeout(ok,6000);addEventListener('message',function ve(e){if(e.source!==f.contentWindow||!/^https:\/\/www\.instagram\.com$/.test(e.origin))return;var d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}
@@ -151,7 +153,7 @@ carregarConteudo().then(function(C){
   MUSICAS.forEach(function(m,i){if(i%2)ordem.push(i);else ordem.unshift(i)});
   /* áudio completo no YouTube; música sem ele cai no Spotify */
   function audio(m){if(!m)return'';if(m[4])return m[4];var p=CONTEUDO_PADRAO.musicas.filter(function(x){return x[2]===m[2]})[0];return p?p[4]:''}
-  function ouve(i){cala();fechaVideo();paraMusica(true);if(FONE)desmonta();if(i!==atual&&faixa.children[ordem.indexOf(i)])centro(faixa,faixa.children[ordem.indexOf(i)],true);
+  function ouve(i){cala();if(TV&&musica)musica.pauseVideo();fechaVideo();paraMusica(true);if(FONE)desmonta();if(i!==atual&&faixa.children[ordem.indexOf(i)])centro(faixa,faixa.children[ordem.indexOf(i)],true);
     var a=audio(MUSICAS[i]);if(a&&(SOM[a]&&MIDIA.length||window.YT&&YT.Player))abreTV(i);else abre(i)}
   function centro(ul,li,suave){ul.scrollTo({left:li.offsetLeft-(ul.clientWidth-li.offsetWidth)/2,behavior:suave&&!calmo?'smooth':'auto'})}
   ordem.forEach(function(i){var m=MUSICAS[i],li=document.createElement('li'),b=document.createElement('button'),im=new Image();
@@ -202,7 +204,7 @@ carregarConteudo().then(function(C){
   if(FONE&&MUSICAS.length)new IntersectionObserver(function(x){nasMusicas=x[x.length-1].isIntersecting;if(nasMusicas)quieto(function(){if(nasMusicas)preparaTV()});else if(!tvPedida){if(tv)largaTV();esfria()}},{threshold:.15}).observe($('musicas'));
   function largaTV(){if(tv&&tv.proprio){tv.pauseVideo();tv=null;tvPronta=false;return}tv=null;tvPronta=false;$('barra').querySelector('.tv').innerHTML='<div id="tv"></div>'}
   function paraMusica(segue){var tinha=tvPedida||pedida;tvPedida='';tocaTV=false;espera(false);pinta();if(tvPronta)tv.pauseVideo();if(FONE&&!segue&&tinha){if(naTela){if(tv)largaTV();setTimeout(remonta,0)}else if(!nasMusicas&&tv)largaTV()}paraSpotify();$('barra').classList.remove('video');raiz.classList.remove('com-tv')}
-  $('fecha').onclick=function(){paraMusica()};
+  $('fecha').onclick=function(){paraMusica();if(TV&&naTela&&musica)musica.playVideo()};
 
   /* ---------- Spotify (reserva): a faixa pedida é sempre a que está no player; barra fechada é silêncio ----------
      sp = controle da API oficial. Sem a API, entra o embed simples, refeito a cada faixa, com link direto. */
@@ -232,7 +234,7 @@ carregarConteudo().then(function(C){
       t.p=new YT.Player(d,{videoId:c[0],playerVars:{playsinline:1,rel:0,iv_load_policy:3},events:{onReady:function(e){t.ok=true;e.target.getIframe().title=c[1];if(aberto===t)e.target.playVideo()},
         onStateChange:function(e){if(e.data===0&&aberto===t){fechaVideo();return}if(e.data!==1)return;if(aberto!==t){e.target.pauseVideo();return}t.classList.add('rodou');if(ligado)cala();if(tvPedida||pedida)paraMusica()}}})};
     if(!FONE)b.onpointerenter=b.onpointerdown=b.onfocus=t.prepara;
-    b.onclick=function(){cala();paraMusica(true);if(FONE){if(tv)largaTV();esfria();desmonta()}fechaVideo();aberto=t;t.classList.add('tocando');centro($('rolo'),li,true);t.prepara();
+    b.onclick=function(){clearTimeout(t.demora);t.demora=setTimeout(function(){if(aberto!==t||t.classList.contains('rodou')||t.querySelector('.fora-yt'))return;var a=document.createElement('a');a.className='bt fora-yt';a.href='https://www.youtube.com/watch?v='+c[0];a.target='_blank';a.rel='noopener';a.textContent='Abrir no YouTube';t.append(a)},9000);if(TV&&musica)musica.pauseVideo();cala();paraMusica(true);if(FONE){if(tv)largaTV();esfria();desmonta()}fechaVideo();aberto=t;t.classList.add('tocando');centro($('rolo'),li,true);t.prepara();
       if(t.ok)t.p.playVideo();
       if(!t.p){var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+c[0]+'?autoplay=1&playsinline=1';f.title=c[1];f.allow='autoplay; fullscreen';q.textContent='';q.append(f)}
       /* se o navegador pedir mais um toque, mostra o player do YouTube */
@@ -253,7 +255,7 @@ carregarConteudo().then(function(C){
   addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
   /* ---------- rolagem: o clipe recolhe e a biografia acende ---------- */
   var ab=$('inicio'),bio=$('biografia'),conta=$('conta'),pal=[];
-  if(!calmo){var tx=conta.textContent.split(/\s+/);conta.textContent='';tx.forEach(function(w,k){var s=document.createElement('span');s.textContent=w;conta.append(s,k<tx.length-1?' ':'');pal.push(s)})}
+  if(!calmo&&!ANTIGO){var tx=conta.textContent.split(/\s+/);conta.textContent='';tx.forEach(function(w,k){var s=document.createElement('span');s.textContent=w;conta.append(s,k<tx.length-1?' ':'');pal.push(s)})}
   var quadro=document.querySelector('.quadro'),lanc=$('lancamento'),marca=document.querySelector('.marca'),med={},ult=-1,naBio=true;
   function medidas(){med={h:innerHeight,ab:ab.offsetHeight,bio:bio.offsetHeight,conta:conta.offsetHeight}}
   function rola(){rola.q=false;var h=med.h,p=calmo?0:Math.max(0,Math.min(1,scrollY/(med.ab-h||1)));
@@ -266,13 +268,13 @@ carregarConteudo().then(function(C){
   new IntersectionObserver(function(x){naBio=x[x.length-1].isIntersecting;if(naBio){medidas();pede()}},{rootMargin:'200px'}).observe(bio);
 
   /* celular: o Instagram embutido estoura a memória do navegador (carinha triste); fica a foto, e o toque abre o aplicativo */
-  if(FONE)[].forEach.call(document.querySelectorAll('iframe[data-src]'),function(f){f.remove()});
+  if(FONE||TV)[].forEach.call(document.querySelectorAll('iframe[data-src]'),function(f){f.remove()});
   new IntersectionObserver(function(x){raiz.classList.toggle('fora',!x[x.length-1].isIntersecting)},{rootMargin:'-90px 0px 0px'}).observe(ab);
 
   /* ---------- movimento: cada parte entra do seu jeito quando aparece; funciona em qualquer navegador ---------- */
   function palavras(el,classe){var k=0;[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType!==3)return;var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}
     var a=document.createElement('span'),b=document.createElement('span');a.className=classe;b.textContent=w;b.style.setProperty('--i',k++);a.append(b);f.append(a)});n.replaceWith(f)})}
-  if(!calmo){var chega=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){chega.unobserve(e.target);e.target.classList.add('veio')}})},{rootMargin:'0px 0px -9% 0px',threshold:.06});
+  if(!calmo&&!ANTIGO){var chega=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){chega.unobserve(e.target);e.target.classList.add('veio')}})},{rootMargin:'0px 0px -9% 0px',threshold:.06});
     [].forEach.call(document.querySelectorAll('main h2'),function(h){palavras(h,'pl')});palavras(document.querySelector('.destaque blockquote'),'ac');
     [].forEach.call(document.querySelectorAll('main h2,.faixa,.ficha,.rolo,.destaque p,.destaque blockquote,.destaque .bts,.noite,.painel,.dentro,.ig,.insta .bt,.assina'),function(e){e.classList.add('sai');chega.observe(e)});
     /* chegou ao fim da página: nada fica escondido */

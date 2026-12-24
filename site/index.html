@@ -14,17 +14,22 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico?v=18" sizes="32x32">
-<link rel="icon" href="icone.svg?v=18" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icone.png?v=18">
+<link rel="icon" href="favicon.ico?v=19" sizes="32x32">
+<link rel="icon" href="icone.svg?v=19" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.png?v=19">
 <link rel="preconnect" href="https://leonardorlf.github.io">
 <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="dns-prefetch" href="https://www.youtube.com">
 <link rel="dns-prefetch" href="https://i.ytimg.com">
-<link rel="preload" href="conteudo.js?v=18" as="script"><link rel="preload" href="site.js?v=18" as="script">
+<link rel="preload" href="conteudo.js?v=19" as="script"><link rel="preload" href="site.js?v=19" as="script">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="estilo.css?v=18">
-<script>document.documentElement.className='js'+(navigator.hardwareConcurrency>=8&&!(navigator.connection&&(navigator.connection.saveData||navigator.connection.downlink<8))?' forte':'')</script>
+<link rel="stylesheet" id="css" href="estilo.css?v=19">
+<script>
+/* toda televisão e todo navegador antigo recebem um estilo próprio (estilo-antigo.css); o resto da página é o mesmo */
+(function(){var C=window.CSS&&CSS.supports,ok=C&&CSS.supports('inset','0')&&CSS.supports('width','min(1px,2px)')&&CSS.supports('aspect-ratio','1')&&CSS.supports('gap','1px')&&window.IntersectionObserver&&Element.prototype.scrollTo,
+tela=/SMART-TV|SmartTV|Smart TV|Tizen|Web0S|webOS|NetCast|BRAVIA|Vewd|OPR TV|HbbTV|GoogleTV|Android TV|AFT[A-Z]|CrKey|PlayStation|Xbox|NintendoBrowser|TV Safari|Hisense|VIDAA|Roku/i.test(navigator.userAgent);
+window.CLASSES=ok&&!tela?'':' antigo leve'+(tela?' telao':'');if(CLASSES){var l=document.getElementById('css');l.href=l.href.replace('estilo.css','estilo-antigo.css')}})();
+document.documentElement.className='js'+CLASSES+(navigator.hardwareConcurrency>=8&&!(navigator.connection&&(navigator.connection.saveData||navigator.connection.downlink<8))?' forte':'')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Johnatan Luccas","jobTitle":"Cantor","homeLocation":"Curitiba, PR","sameAs":["https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy","https://www.youtube.com/@johnatanluccas7463","https://www.instagram.com/jlcantor_","https://www.facebook.com/JohnatanLuccas"]}</script>
 </head>
 <body>
@@ -45,7 +50,9 @@
     <div class="vid"><script>
 /* o clipe começa a baixar junto com a página, sem esperar nenhum outro arquivo */
 (function(){var R=document.documentElement,caixa=document.currentScript.parentNode,v='dDpAcXFo8-4';try{v=localStorage.getItem('jl-abre')||v}catch(e){}
-if(matchMedia('(hover:none) and (pointer:coarse),(max-width:760px)').matches)R.classList.add('fone');
+if(matchMedia('(hover:none) and (pointer:coarse),(max-width:760px)').matches&&!R.classList.contains('telao')&&!(R.classList.contains('antigo')&&innerWidth>900&&innerWidth>innerHeight))R.classList.add('fone');
+/* TV: muitas só tocam uma mídia por vez, então o clipe vai com o som dentro do próprio vídeo */
+window.TELAO=!R.classList.contains('fone')&&(R.classList.contains('telao')||R.classList.contains('antigo'));
 /* Saidinha toca de arquivo próprio: abre na hora e sempre nítido. O vídeo vem primeiro do GitHub, para não gastar o limite diário do Firebase;
    se faltar, vem da pasta midia do site; se faltar também, entra o YouTube. Reserva no celular: Virando Freguês, porque Saidinha ali fica em 480p. */
 window.MIDIA=['https://leonardorlf.github.io/johnatan-luccas/site/midia/','midia/'];
@@ -54,7 +61,7 @@ window.clipeDaTela=function(v){return !temFita(v)&&R.classList.contains('fone')&
 window.inicioDoClipe=function(v){return R.classList.contains('fone')&&v==='N2cstR5-d50'?42:0};
 /* em pé: Full HD, ou a versão leve em internet fraca; deitado e computador: o original */
 window.fitaLeve=false;try{var N=navigator.connection;fitaLeve=!!N&&(N.saveData||N.downlink<6)}catch(e){}
-window.fita=function(){return MIDIA[0]+'saidinha-'+(matchMedia('(max-aspect-ratio:1/1)').matches?fitaLeve?'leve':'celular':'computador')+'.mp4?3'};
+window.fita=function(){if(TELAO)return MIDIA[0]+'saidinha-tv.mp4';return MIDIA[0]+'saidinha-'+(matchMedia('(max-aspect-ratio:1/1)').matches?fitaLeve?'leve':'celular':'computador')+'.mp4?3'};
 window.montaClipe=function(v){if(temFita(v)){var d=document.createElement('video');R.classList.add('proprio');
 d.id='yt-abre';d.dataset.v=v;d.muted=d.defaultMuted=d.loop=d.autoplay=d.playsInline=true;d.setAttribute('muted','');d.setAttribute('playsinline','');d.tabIndex=-1;d.setAttribute('aria-hidden','true');d.disableRemotePlayback=true;
 d.onerror=function(){d.falhou=true};d.src=fita();caixa.append(d);return}R.classList.remove('proprio');var f=document.createElement('iframe');
@@ -106,7 +113,8 @@ caixa.append(f)};montaClipe(clipeDaTela(v))})()</script></div>
   <div class="pe"><small>© 2026 Johnatan Luccas</small><div class="redes"><a href="https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy" target="_blank" rel="noopener" aria-label="Spotify"><svg aria-hidden="true"><use href="#spotify"/></svg></a><a href="https://www.youtube.com/@johnatanluccas7463" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#youtube"/></svg></a><a href="https://www.instagram.com/jlcantor_" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#instagram"/></svg></a><a href="https://www.facebook.com/JohnatanLuccas" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#facebook"/></svg></a></div></div></footer>
 
 <div class="barra" id="barra"><div class="tv" aria-hidden="true"><div id="tv"></div></div><img id="t-capa" class="t" alt="" width="48" height="48"><div class="t faixa-t"><p id="nome"></p><input id="t-tempo" type="range" min="0" max="1000" value="0" step="1" aria-label="Tempo da música"></div><button id="t-toca" class="t" type="button" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="i-pausa" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z"/><path class="i-toca" d="M5 2.6v14.8L17 10z"/></svg></button><button id="t-prox" class="t" type="button" aria-label="Próxima música"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3v14l9.5-7zM14 3h3v14h-3z"/></svg></button><div class="spot"><div id="spot"></div></div><button id="fecha" type="button" aria-label="Fechar o player"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l16 16M18 2 2 18"/></svg></button><a id="direto" href="https://open.spotify.com/artist/7v4uDbRbTreJSiGOpYWlZy" target="_blank" rel="noopener" hidden></a></div>
-<script src="conteudo.js?v=18"></script>
-<script src="site.js?v=18"></script>
+<script src="antigo.js?v=19"></script>
+<script src="conteudo.js?v=19"></script>
+<script src="site.js?v=19"></script>
 </body>
 </html>
