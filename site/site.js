@@ -120,7 +120,7 @@ carregarConteudo().then(function(C){
     var perto=function(el,m,f){new IntersectionObserver(function(x,o){if(x[0].isIntersecting){o.disconnect();quieto(f)}},{rootMargin:m}).observe(el)};
     if(!FONE&&MUSICAS.length)perto($('musicas'),'200px',function(){if(MUSICAS.some(audio)&&window.YT&&YT.Player)criaTV(audio(MUSICAS[0])||audio(MUSICAS.filter(audio)[0]),false)});
     if(!FONE&&CLIPES.length)perto($('videos'),'300px',function(){var t=$('rolo').querySelector('.tela');if(t&&t.prepara)t.prepara()});
-    [].forEach.call(document.querySelectorAll('iframe[data-src]'),function(f){perto(f.parentNode,'1400px',function(){vez=vez.then(function(){return new Promise(function(ok){quieto(function(){instagram(f,ok)},1e9)})})})})}
+    if(!FONE)[].forEach.call(document.querySelectorAll('iframe[data-src]'),function(f){perto(f.parentNode,'1400px',function(){vez=vez.then(function(){return new Promise(function(ok){quieto(function(){instagram(f,ok)},1e9)})})})})}
   /* Instagram: a foto com o link já está na tela; as publicações entram por cima só quando ele avisa que abriu de verdade */
   var vez=Promise.resolve(); // um de cada vez, e só com a página parada
   function instagram(f,ok){f.src=f.dataset.src;setTimeout(ok,6000);addEventListener('message',function ve(e){if(e.source!==f.contentWindow||!/^https:\/\/www\.instagram\.com$/.test(e.origin))return;var d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}
@@ -245,6 +245,10 @@ carregarConteudo().then(function(C){
   function pede(){if(!rola.q){rola.q=true;requestAnimationFrame(rola)}}
   addEventListener('scroll',pede,{passive:true});addEventListener('resize',function(){medidas();ult=-1;pede()});addEventListener('load',function(){medidas();pede()});medidas();rola();
   new IntersectionObserver(function(x){naBio=x[x.length-1].isIntersecting;if(naBio){medidas();pede()}},{rootMargin:'200px'}).observe(bio);
+
+  /* celular: o Instagram embutido estoura a memória do navegador (carinha triste); fica a foto, e o toque abre o aplicativo */
+  if(FONE)[].forEach.call(document.querySelectorAll('iframe[data-src]'),function(f){f.remove()});
+  new IntersectionObserver(function(x){raiz.classList.toggle('fora',!x[x.length-1].isIntersecting)},{rootMargin:'-90px 0px 0px'}).observe(ab);
 
   /* ---------- movimento: cada parte entra do seu jeito quando aparece; funciona em qualquer navegador ---------- */
   function palavras(el,classe){var k=0;[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType!==3)return;var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}
