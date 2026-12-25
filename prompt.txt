@@ -55,8 +55,8 @@ COMO SABER QUE DEU CERTO
 TAREFA 2: USAR O PAINEL
 Abrir meu endereço com /painel, entrar com o Google e salvar na tela inicial do celular. Abas: Agenda, Músicas, Clipes, Domínio e as demais. Nada muda no site até eu tocar em Publicar no site.
 
-TAREFA 3: DOMÍNIO PRÓPRIO (OPCIONAL)
-Comprar só o domínio, sem hospedagem, no KingHost ou no registro.br, comparando o preço da renovação. Depois rodar de novo o assistente, opção 2, digitar o domínio e copiar os códigos para o Gerenciar DNS do KingHost. A opção 3 confere. Para reabrir o assistente:
+TAREFA 3: LIGAR O MEU DOMÍNIO
+O johnatanluccas.com.br já está comprado no KingHost, no meu nome, desde 25/12/2026. Não preciso contratar hospedagem. Depois da TAREFA 1, rodar de novo o assistente, opção 2, apertar Enter para usar esse domínio e copiar os códigos para o Gerenciar DNS do KingHost, no painel do KingHost onde ele foi comprado. A opção 3 confere. Para reabrir o assistente:
    cd ~/site && bash assistente.sh
 Pode levar algumas horas, às vezes um dia.
 

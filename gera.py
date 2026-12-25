@@ -16,8 +16,8 @@ pai=''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a,b in[
 ('Trocar o vídeo da abertura','Aba Clipes. Adicione o link do YouTube e toque em Usar na abertura.'),
 ('Publicar','Nada muda no site até você tocar em Publicar no site. Se errar, toque em Desfazer.')])
 dom=passos([
-('Compre só o domínio','Sem hospedagem, no KingHost ou no registro.br. Compare o preço da renovação antes de pagar.'),
-('Ligue ao site','Abra o assistente de novo no Cloud Shell, com <code>cd ~/site && bash assistente.sh</code>, escolha a opção 2 e digite o domínio.'.replace('&&','&amp;&amp;')),
+('Domínio comprado','O johnatanluccas.com.br já está no seu nome, no KingHost. Primeiro publique o site na sua conta, no passo a passo acima.'),
+('Ligue ao site','Abra o assistente de novo no Cloud Shell, com <code>cd ~/site && bash assistente.sh</code>, escolha a opção 2 e aperte Enter para usar o johnatanluccas.com.br.'.replace('&&','&amp;&amp;')),
 ('Copie os códigos','No KingHost, toque no domínio e em Gerenciar DNS. Adicione cada código igual ao da tela.'),
 ('Confira','A opção 3 diz o que falta. Leva algumas horas, às vezes um dia.')])
 T=f'''<!DOCTYPE html>
@@ -57,7 +57,7 @@ ol{{list-style:none;padding:0;counter-reset:n;display:grid}}li{{counter-incremen
 <section id="publicar"><div class="in g"><div><h2>Colocar o site no seu nome</h2><p class="p">Você faz uma vez só. Dá para fazer com o Léo ou com a sua IA guiando, usando o texto do fim da página.</p></div>{pub}</div></section>
 <style>.pn{{background:var(--c);color:#1b100a}}.pn .in{{display:grid;gap:32px}}.pn .q{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 40px}}.pn .q div{{display:grid;gap:6px;align-content:start;border-top:1px solid #1b100a;padding-top:14px}}.pn p{{color:#4a372c}}</style>
 <section class="pn" id="painel"><div class="in"><h2>Mudar agenda, músicas e vídeos</h2><div class="q">{pai}</div></div></section>
-<section id="dominio"><div class="in g"><div><h2>Ter um endereço próprio</h2><p class="p">É opcional e é a única coisa paga, uma vez por ano. Sem ele o site funciona no endereço gratuito.</p></div>{dom}</div></section>
+<section id="dominio"><div class="in g"><div><h2>Ligar o johnatanluccas.com.br</h2><p class="p">É a única coisa paga, uma vez por ano. Não precisa contratar hospedagem.</p></div>{dom}</div></section>
 <style>.ia{{background:var(--m)}}.ia .in{{display:grid;gap:18px}}.ia button{{justify-self:start}}pre{{margin:0;max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:18px;background:#000;color:#eadfd7;font:15px/1.6 Outfit,sans-serif}}footer{{color:var(--t)}}</style>
 <section class="ia" id="ia"><div class="in"><h2>Texto para colar na sua IA</h2>
 <p class="p">Copie, cole em uma conversa nova e, se ela aceitar arquivos, anexe o <a href="johnatan-site.zip" download>johnatan-site.zip</a>. Ela vai te guiar um passo de cada vez. Nunca digite sua senha na conversa.</p>
