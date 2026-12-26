@@ -24,7 +24,7 @@
 <noscript><style>#pres{display:none}</style></noscript>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},P=$('pres'),D=document.documentElement;
-if(/#(ia|publicar|painel|dominio)/.test(location.hash)){P.parentNode.removeChild(P);return}
+if(/#(ia|painel)/.test(location.hash)){P.parentNode.removeChild(P);return}
 D.classList.add('fechado');
 var A=$('abre'),E=$('entra'),V=$('filme'),C=$('capa'),F=$('fim'),vivo=true,abriu=false,tocou=false,calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,modo='';
 /* em pé ou deitado: cada formato tem o próprio filme. Só troca enquanto o presente está fechado */

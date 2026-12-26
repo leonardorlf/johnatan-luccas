@@ -41,7 +41,7 @@ code{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 <noscript><style>#pres{display:none}</style></noscript>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},P=$('pres'),D=document.documentElement;
-if(/#(ia|publicar|painel|dominio)/.test(location.hash)){P.parentNode.removeChild(P);return}
+if(/#(ia|painel)/.test(location.hash)){P.parentNode.removeChild(P);return}
 D.classList.add('fechado');
 var A=$('abre'),E=$('entra'),V=$('filme'),C=$('capa'),F=$('fim'),vivo=true,abriu=false,tocou=false,calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,modo='';
 /* em pé ou deitado: cada formato tem o próprio filme. Só troca enquanto o presente está fechado */
@@ -75,96 +75,59 @@ header::before{content:"";position:absolute;inset:0;background:linear-gradient(t
 header .in{position:relative;width:100%;margin:0 auto;display:grid;gap:18px}h1{font:300 clamp(34px,8.4vw,76px)/1 Outfit,sans-serif;letter-spacing:-.01em}h1 b{font-weight:800}.bs{display:flex;flex-wrap:wrap;gap:12px}
 </style>
 <header><div class="in"><h1><img src="logo.svg" alt="Johnatan Luccas" width="1020" height="137" style="display:block;width:min(100%,680px);height:auto"></h1><p style="max-width:52ch;font-size:19px">Seu site, seu painel e tudo o que você precisa para cuidar deles.</p>
-<div class="bs"><a class="b" href="site/">Abrir o site</a><a class="b v" href="site/painel/">Abrir o painel</a><a class="b v" href="johnatan-site.zip" download>Baixar o site completo</a><a class="b v" href="#ia">Texto para a IA</a></div></div></header>
-<style>.av{background:var(--m)}.av .in{display:grid;gap:14px}.av a{display:block}</style>
-<section class="av"><div class="in"><h2>Hoje é uma apresentação. O oficial nasce na sua conta.</h2>
-<p class="p">Os dois botões acima abrem a versão que o Léo preparou para você ver. Nela o painel abre sem login, e o que você mudar fica só no seu aparelho.</p>
-<p class="p">Quando você publicar com o seu Google, o site passa a ser seu de verdade: só a sua conta entra no painel e ninguém mais muda nada.</p></div></section>
+<div class="bs"><a class="b" href="https://johnatanluccas.com.br/">Abrir o site</a><a class="b v" href="https://jluccas.web.app/painel/">Abrir o painel</a><a class="b v" href="guia/">Guia passo a passo</a></div></div></header>
+<style>.av{background:var(--m)}.av .in{display:grid;gap:14px}.av .b{display:inline-flex}</style>
+<section class="av"><div class="in"><h2>Está no ar, no seu nome.</h2>
+<p class="p">O site abre em johnatanluccas.com.br e o painel só aceita a sua conta do Google. O guia mostra como guardar o código no seu GitHub e pedir mudanças para a sua IA.</p>
+<div class="bs"><a class="b" href="guia/">Abrir o guia</a></div></div></section>
 <style>
 .g{display:grid;gap:clamp(24px,4vw,64px)}@media(min-width:860px){.g{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}.g>div:first-child{display:grid;gap:14px;align-content:start}
 ol{list-style:none;padding:0;counter-reset:n;display:grid}li{counter-increment:n;position:relative;padding:18px 0 18px 58px;border-top:1px solid rgba(255,255,255,.18);display:grid;gap:4px}li::before{content:counter(n);position:absolute;left:0;top:14px;font:300 34px/1 Outfit,sans-serif;color:#d99a6c}li b{font-weight:500;font-size:19px}li span{color:var(--t)}
 #cmd{display:block;margin:8px 0 12px;padding:14px 16px;border-radius:14px;background:var(--m);color:#fff}
 </style>
-<section id="publicar"><div class="in g"><div><h2>Colocar o site no seu nome</h2><p class="p">Você faz uma vez só. Dá para fazer com o Léo ou com a sua IA guiando, usando o texto do fim da página.</p></div><ol><li><b>Escolha a sua conta do Google</b><span>Tem que ser sua, para sempre. Pode ser um Gmail que você já usa ou uma conta do Google criada com o johnatanluccas@outlook.com.</span></li><li><b>Crie o projeto no Firebase</b><span>Em um computador, entre em <a href="https://console.firebase.google.com">console.firebase.google.com</a>, crie um projeto com o nome Johnatan Luccas e aceite os termos. É o plano gratuito, sem cartão.</span></li><li><b>Abra o Cloud Shell</b><span>É um terminal dentro do próprio Firebase, no menu da página. Não precisa instalar nada.</span></li><li><b>Cole este comando e aperte Enter</b><span>Ele baixa o seu site e abre o assistente.<code id="cmd">cd ~ &amp;&amp; curl -fLO https://leonardorlf.github.io/johnatan-luccas/johnatan-site.zip &amp;&amp; unzip -o johnatan-site.zip -d site &amp;&amp; cd site &amp;&amp; bash assistente.sh</code><button type="button" data-c="cmd">Copiar comando</button></span></li><li><b>Digite 1 e siga a tela</b><span>Ele mostra um link. Entre com a mesma conta, copie o código e cole no terminal. Só você faz essa parte.</span></li><li><b>Anote os dois endereços</b><span>No fim aparecem o endereço do site e o do painel, já no seu nome.</span></li></ol></div></section>
+
 <style>.pn{background:var(--c);color:#1b100a}.pn .in{display:grid;gap:32px}.pn .q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 40px}.pn .q div{display:grid;gap:6px;align-content:start;border-top:1px solid #1b100a;padding-top:14px}.pn p{color:#4a372c}</style>
-<section class="pn" id="painel"><div class="in"><h2>Mudar agenda, músicas e vídeos</h2><div class="q"><div><h3>Entrar</h3><p>Abra o endereço do seu site com /painel no final, entre com o Google e salve na tela inicial do celular.</p></div><div><h3>Marcar um show</h3><p>Aba Agenda. Coloque data, cidade e local. Show que já passou sai sozinho.</p></div><div><h3>Colocar uma música</h3><p>Aba Músicas. Cole o link do Spotify e o do YouTube. A capa e o nome vêm sozinhos.</p></div><div><h3>Trocar o vídeo da abertura</h3><p>Aba Clipes. Adicione o link do YouTube e toque em Usar na abertura.</p></div><div><h3>Publicar</h3><p>Nada muda no site até você tocar em Publicar no site. Se errar, toque em Desfazer.</p></div></div></div></section>
-<section id="dominio"><div class="in g"><div><h2>Ligar o johnatanluccas.com.br</h2><p class="p">É a única coisa paga, uma vez por ano. Não precisa contratar hospedagem.</p></div><ol><li><b>Domínio comprado</b><span>O johnatanluccas.com.br já está no seu nome, no KingHost. Primeiro publique o site na sua conta, no passo a passo acima.</span></li><li><b>Ligue ao site</b><span>Abra o assistente de novo no Cloud Shell, com <code>cd ~/site &amp;&amp; bash assistente.sh</code>, escolha a opção 2 e aperte Enter para usar o johnatanluccas.com.br.</span></li><li><b>Copie os códigos</b><span>No KingHost, toque no domínio e em Gerenciar DNS. Adicione cada código igual ao da tela.</span></li><li><b>Confira</b><span>A opção 3 diz o que falta. Leva algumas horas, às vezes um dia.</span></li></ol></div></section>
+<section class="pn" id="painel"><div class="in"><h2>Mudar agenda, músicas e vídeos</h2><div class="q"><div><h3>Entrar</h3><p>Abra o painel, entre com o seu Google e salve na tela inicial do celular.</p></div><div><h3>Marcar um show</h3><p>Aba Agenda. Coloque data, cidade e local. Show que já passou sai sozinho.</p></div><div><h3>Colocar uma música</h3><p>Aba Músicas. Cole o link do Spotify e o do YouTube. A capa e o nome vêm sozinhos.</p></div><div><h3>Trocar o vídeo da abertura</h3><p>Aba Clipes. Adicione o link do YouTube e toque em Usar na abertura.</p></div><div><h3>Publicar</h3><p>Nada muda no site até você tocar em Publicar no site. Se errar, toque em Desfazer.</p></div></div></div></section>
+
 <style>.ia{background:var(--m)}.ia .in{display:grid;gap:18px}.ia button{justify-self:start}pre{margin:0;max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:18px;background:#000;color:#eadfd7;font:15px/1.6 Outfit,sans-serif}footer{color:var(--t)}</style>
 <section class="ia" id="ia"><div class="in"><h2>Texto para colar na sua IA</h2>
 <p class="p">Copie, cole em uma conversa nova e, se ela aceitar arquivos, anexe o <a href="johnatan-site.zip" download>johnatan-site.zip</a>. Ela vai te guiar um passo de cada vez. Nunca digite sua senha na conversa.</p>
 <button type="button" data-c="pr">Copiar o texto</button><pre id="pr" tabindex="0">Você vai me ajudar a cuidar do meu site. Leia tudo antes de responder.
 
 QUEM SOU EU
-Sou Johnatan Luccas, cantor sertanejo de Curitiba. Não sou programador. Meu irmão Léo me deu este site pronto. O dono do site sou eu, e quero ter controle total dele.
+Sou Johnatan Luccas, cantor sertanejo de Curitiba e dono do site. Não sou programador. Quero ter controle total dele.
 
 COMO FALAR COMIGO
 - Português do Brasil, simples e curto.
-- Um passo de cada vez. Diga onde clicar e espere eu responder "feito" antes do próximo.
+- Um passo de cada vez. Diga onde clicar e espere eu responder "feito".
 - Se eu mandar uma foto da tela, diga exatamente o que fazer nela.
-- Se não tiver certeza de como uma tela está hoje, diga isso e me peça uma foto. Não invente.
+- Se não tiver certeza de como uma tela está hoje, diga e me peça uma foto. Não invente.
+
+O QUE EU TENHO
+- Site no ar: https://johnatanluccas.com.br
+- Painel: https://jluccas.web.app/painel/ (entro com o meu Google). Nele mudo agenda, músicas, clipes, WhatsApp e história, sem mexer em código.
+- Firebase: projeto jluccas, plano gratuito, na minha conta do Google. É onde o site fica hospedado.
+- Domínio: no KingHost, no meu nome, renovado uma vez por ano.
+- GitHub: repositório site-johnatan-luccas, na minha conta. É onde fica o código. O que eu aprovo ali vai ao ar sozinho.
+- Guia com todos os passos: https://leonardorlf.github.io/johnatan-luccas/guia/
+
+COMO TRABALHAR NO SITE
+1. Leia primeiro o arquivo AGENTS.md do repositório. Ele tem as regras do projeto.
+2. Se o que eu pedi se resolve no painel, me ensine a fazer no painel.
+3. Se precisar mexer no código, me diga em uma ou duas frases o que vai mudar.
+4. Trabalhe em um ramo novo e abra um pull request. Nunca envie direto para a main.
+5. Rode python3 confere.py antes de abrir o pedido.
+6. Me diga onde tocar para aprovar (Merge pull request) e, depois, como desfazer (Revert).
+Se você não estiver conectado ao meu GitHub, me avise e me guie para conectar.
 
 REGRAS DE SEGURANÇA
-- Nunca me peça senha, código de verificação ou número de cartão. Isso eu digito sozinho, direto no site do Google.
-- Use sempre o plano gratuito do Firebase (Spark). Não me mande cadastrar cartão nem mudar para o plano Blaze. A única coisa paga é o domínio, e é opcional.
-- Não apague projeto, banco de dados nem domínio sem me explicar o que se perde e eu confirmar.
-- Não afrouxe as permissões do banco (firestore.rules). Só o meu e-mail pode editar.
-
-O QUE É O SITE
-- Site estático, sem etapa de build. Vem no arquivo https://leonardorlf.github.io/johnatan-luccas/johnatan-site.zip. Se você não conseguir abrir o link e precisar do arquivo, me peça para baixar e anexar aqui.
-- Página com todos os links e o passo a passo: https://leonardorlf.github.io/johnatan-luccas/
-- public/index.html, estilo.css, site.js e conteudo.js: o site.
-- public/painel/: o painel, onde eu mudo agenda, músicas, clipes, biografia e contato sem mexer em código.
-- assistente.sh: menu que publica, liga o domínio e confere. Ele chama publicar.sh e dominio.js.
-- modelo.rules: permissões do banco. O publicar.sh troca EMAIL_DO_DONO pelo e-mail que fez o login.
-- DESIGN.md e CLAUDE.md: decisões de visual e de som. Leia antes de mudar qualquer coisa no código.
-- Guia-do-Johnatan.pdf: guia do painel e do domínio.
-- Usa Firebase Hosting, Firestore (documento site/publico, campo json) e login do Google.
-
-SITUAÇÃO HOJE
-- Existe uma versão de apresentação, publicada pelo Léo:
-  Site: https://leonardorlf.github.io/johnatan-luccas/site/
-  Painel de demonstração: https://leonardorlf.github.io/johnatan-luccas/site/painel/
-- Nessa demonstração o painel abre sem login, e o que eu mudar fica só no meu aparelho.
-- O site oficial só existe depois que eu publicar na MINHA conta do Google. É isso que me dá acesso total. Comece por aí, se eu ainda não fiz.
-
-TAREFA 1: PUBLICAR NA MINHA CONTA
-De preferência em um computador. Não precisa instalar nada.
-1. Pergunte qual conta do Google eu quero usar. Tem que ser uma conta minha, que eu vou manter para sempre: um Gmail que já uso ou uma conta do Google criada com o johnatanluccas@outlook.com, que é o meu e-mail oficial e já está no site como contato.
-2. Entrar em https://console.firebase.google.com com essa conta, criar um projeto chamado "Johnatan Luccas" e aceitar os termos. O Google Analytics pode ficar desligado.
-3. Dentro do projeto, abrir o Cloud Shell, que é o terminal no navegador, no menu do Firebase.
-4. Colar este comando e apertar Enter. Ele baixa o site e abre o assistente:
-   cd ~ &amp;&amp; curl -fLO https://leonardorlf.github.io/johnatan-luccas/johnatan-site.zip &amp;&amp; unzip -o johnatan-site.zip -d site &amp;&amp; cd site &amp;&amp; bash assistente.sh
-5. Digitar 1 e Enter. O programa mostra um link de login: eu abro, entro com a mesma conta, copio o código e colo no terminal.
-6. Conferir o e-mail que aparece e responder s. O programa usa o projeto que eu criei, prepara o banco e as permissões, liga o login do Google e publica. Se pedir para abrir uma página, me guie nela.
-7. No fim aparecem "NO AR" e "PAINEL" com os meus endereços. Peça para eu anotar os dois.
-Se der erro, me peça para copiar a mensagem inteira. Pode rodar de novo sem medo: o programa continua de onde parou.
-
-COMO SABER QUE DEU CERTO
-- O endereço que termina em .web.app abre o site.
-- O endereço com /painel no final pede login do Google e abre com a minha conta.
-- Outra conta do Google é recusada.
-- Mudo algo no painel, toco em Publicar no site, atualizo o site e a mudança aparece.
-- No Firebase, em Configurações do projeto, Usuários e permissões, eu apareço como Proprietário.
-
-TAREFA 2: USAR O PAINEL
-Abrir meu endereço com /painel, entrar com o Google e salvar na tela inicial do celular. Abas: Agenda, Músicas, Clipes, Domínio e as demais. Nada muda no site até eu tocar em Publicar no site.
-
-TAREFA 3: LIGAR O MEU DOMÍNIO
-O johnatanluccas.com.br já está comprado no KingHost, no meu nome, desde 25/12/2026. Não preciso contratar hospedagem. Depois da TAREFA 1, rodar de novo o assistente, opção 2, apertar Enter para usar esse domínio e copiar os códigos para o Gerenciar DNS do KingHost, no painel do KingHost onde ele foi comprado. A opção 3 confere. Para reabrir o assistente:
-   cd ~/site &amp;&amp; bash assistente.sh
-Pode levar algumas horas, às vezes um dia.
-
-TAREFA 4: MUDAR O VISUAL OU O CÓDIGO
-Primeiro veja se o painel já resolve. Se não resolver, peça o zip, leia DESIGN.md, altere o mínimo, aumente o número ?v= dos arquivos em index.html, teste em celular e computador e me entregue o zip novo para publicar com a opção 1. Guarde uma cópia do zip antigo antes.
-
-O QUE AINDA FALTA CONFERIR
-- Se o (41) 99650-5062 tem WhatsApp, porque o botão do site abre uma conversa nele.
-- Abrir o site em iPhone e em Android.
-- O clipe da abertura e a música Saidinha já são arquivos próprios (pasta public/midia). As outras cinco músicas ainda tocam pelo YouTube com o vídeo escondido, e as regras do YouTube pedem o player visível. Quando eu tiver os MP3 ou WAV delas, coloque na pasta midia e ligue em SOM, no site.js.
-- O plano gratuito tem limite diário de tráfego (360 MB por dia no Firebase Hosting). Por isso o vídeo vem primeiro do endereço do Léo no GitHub e só depois da pasta midia (lista MIDIA em index.html). Confira o uso no painel do Firebase se o site ficar muito acessado.
+- Nunca me peça senha, código de verificação, chave ou número de cartão.
+- Não me mande para o plano pago do Firebase (Blaze) nem cadastrar cartão.
+- Não apague projeto, banco, domínio ou repositório sem explicar o que eu perco e eu confirmar.
+- Não afrouxe as permissões do banco. Só o meu e-mail pode editar o site.
 
 COMECE AGORA
-Responda em até 5 linhas: diga que entendeu e pergunte só isto: "Você já publicou o site na sua conta do Google ou vamos começar por aí?"
+Responda em até 5 linhas: diga se consegue abrir o meu repositório site-johnatan-luccas e pergunte só isto: "O que você quer mudar no site?"
 </pre></div></section>
 <footer><div class="in"><p>Baixe e guarde o <a href="johnatan-site.zip" download>johnatan-site.zip</a>. Ele é a cópia completa do seu site.</p></div></footer>
 <script>{
